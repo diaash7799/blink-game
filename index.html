@@ -259,6 +259,39 @@
 .blink-logo{height:58px;width:auto;max-width:120px;vertical-align:middle;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.5);margin-inline-end:8px}
 
 </style>
+
+<style>
+/* ---- gold selection (Batch F): a selected item is unmistakably gold ---- */
+.pill.sel:not(.diff-hard):not(.diff-legend), .cat.sel, .ghostbtn.sel, #blinkBlitzBtn.sel{
+  background:linear-gradient(135deg,#f7dc7d,#d4af37 55%,#b8912a) !important;
+  color:#191104 !important; border-color:#f5d76e !important;
+  box-shadow:0 0 0 2px rgba(245,215,110,.55), 0 10px 26px rgba(212,175,55,.35) !important;
+}
+.sec.sel{ background:#241d08 !important; border-color:#d4af37 !important;
+  box-shadow:0 0 0 2px #d4af37, 0 14px 34px rgba(212,175,55,.35) !important; }
+.sec.sel .t{ color:#f5d76e !important; }
+.opt.mine{ border-color:#d4af37 !important;
+  background:linear-gradient(135deg,#3a2f10,#221f12) !important; color:#f5d76e !important; }
+.bp-dot.sel{ border-color:#fff !important; box-shadow:0 0 0 2px #d4af37, 0 0 12px rgba(212,175,55,.8) !important; }
+/* ---- local profiles: compact one-row pickers (never full-width) ---- */
+.bp-compact{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:6px; }
+.bp-mini{ width:38px; height:38px; border-radius:50%; border:2px solid #2c2c38;
+  background:#17171f; color:var(--ink); font-size:1.15rem; cursor:pointer; padding:0; flex:0 0 auto; }
+.bp-mini.sel{ border-color:#d4af37 !important;
+  background:linear-gradient(135deg,#f7dc7d,#d4af37) !important; color:#191104 !important;
+  box-shadow:0 0 0 2px rgba(245,215,110,.5) !important; }
+.bp-field{ width:100%; padding:12px 14px; border-radius:12px; border:2px solid #2c2c38;
+  background:#12121a; color:var(--ink); font:inherit; margin-top:6px; box-sizing:border-box; }
+.bp-field:focus{ outline:none; border-color:#d4af37; }
+#bpProfileBar{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+#bpProfileBar .bp-who{ font-weight:800; font-size:1.05rem; }
+.bp-err{ color:#ff9c9c; font-weight:700; margin-top:6px; min-height:1.2em; }
+.bp-linkbtn{ background:none; border:none; color:var(--gold2); font:inherit; font-weight:700;
+  cursor:pointer; padding:6px 2px; text-decoration:underline; }
+.bp-saveduser{ cursor:pointer; border:2px solid #2c2c38; background:#17171f; color:var(--ink);
+  border-radius:999px; padding:6px 14px; font:inherit; font-weight:700; }
+.bp-saveduser.sel{ background:linear-gradient(135deg,#f7dc7d,#d4af37); color:#191104; border-color:#f5d76e; }
+</style>
 </head>
 <body>
 <div class="blink-particles" id="blinkParticles" aria-hidden="true"></div>
@@ -277,44 +310,63 @@
       <div class="totalbar" id="totalbar"></div>
     </div>
 
+<div class="card" id="bpProfileCard">
+      <h2>👤 حسابك</h2>
+      <div id="bpProfileBar" class="hidden">
+        <span class="bp-who" id="bpWho"></span>
+        <button type="button" class="ghostbtn" id="bpEditProfileBtn" style="width:auto;margin-top:0;padding:8px 14px">✏️ تعديل البروفايل</button>
+        <button type="button" class="ghostbtn" id="bpLogoutBtn" style="width:auto;margin-top:0;padding:8px 14px">🚪 تسجيل خروج</button>
+      </div>
+      <div id="bpGate">
+        <p class="note" style="margin-top:0">الحساب محفوظ على جهازك بس، مش على سيرفر — كل موبايل ليه حساباته الخاصة.</p>
+        <div id="bpLoginView">
+          <label class="f" for="bpLoginUser">اسم المستخدم</label>
+          <div class="bp-compact" id="bpSavedUsers" style="margin-bottom:4px"></div>
+          <input type="text" id="bpLoginUser" class="bp-field" placeholder="اسم المستخدم" maxlength="20" autocomplete="username" />
+          <label class="f" for="bpLoginPass">كلمة السر</label>
+          <input type="password" id="bpLoginPass" class="bp-field" placeholder="كلمة السر" autocomplete="current-password" />
+          <p class="bp-err" id="bpLoginErr"></p>
+          <button type="button" class="bigbtn" id="bpLoginBtn">دخول</button>
+          <button type="button" class="bp-linkbtn" id="bpShowRegisterBtn">حساب جديد — سجّل لأول مرة</button>
+        </div>
+        <div id="bpRegisterView" class="hidden">
+          <label class="f" for="bpRegUser">اسم المستخدم</label>
+          <input type="text" id="bpRegUser" class="bp-field" placeholder="اختار اسم مستخدم" maxlength="20" autocomplete="username" />
+          <label class="f" for="bpRegPass">كلمة السر</label>
+          <input type="password" id="bpRegPass" class="bp-field" placeholder="كلمة سر (٤ حروف على الأقل)" autocomplete="new-password" />
+          <label class="f">الأيقونة</label>
+          <div class="bp-compact" id="bpRegIcons"></div>
+          <label class="f">اللون</label>
+          <div class="bp-compact" id="bpRegColors"></div>
+          <p class="bp-err" id="bpRegErr"></p>
+          <button type="button" class="bigbtn" id="bpRegBtn">حفظ ودخول</button>
+          <button type="button" class="bp-linkbtn" id="bpShowLoginBtn">عندي حساب — دخول</button>
+        </div>
+        <div id="bpEditView" class="hidden">
+          <label class="f">الأيقونة</label>
+          <div class="bp-compact" id="bpEditIcons"></div>
+          <label class="f">اللون</label>
+          <div class="bp-compact" id="bpEditColors"></div>
+          <label class="f" for="bpEditPass">كلمة سر جديدة (اختياري — سيبها فاضية لو مش عايز تغيّرها)</label>
+          <input type="password" id="bpEditPass" class="bp-field" placeholder="كلمة سر جديدة" autocomplete="new-password" />
+          <p class="bp-err" id="bpEditErr"></p>
+          <button type="button" class="bigbtn" id="bpEditSaveBtn">حفظ التعديلات</button>
+          <button type="button" class="bp-linkbtn" id="bpEditCancelBtn">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
     <div class="card">
       <h2>👥 اللاعيبة</h2>
       <div class="grid2">
         <div>
           <label class="f" for="name1">اللاعب الأول</label>
           <input type="text" id="name1" placeholder="اسم اللاعب الأول" maxlength="20" />
-          <div class="bp-pick" data-slot="p1" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center">
-            <span class="note" style="margin:0">🎨 اللون:</span>
-            <button type="button" class="bp-dot" data-slot="p1" data-color="gold" title="ذهبي" style="background:#d4af37"></button>
-            <button type="button" class="bp-dot" data-slot="p1" data-color="blue" title="أزرق" style="background:#5ea8ff"></button>
-            <button type="button" class="bp-dot" data-slot="p1" data-color="red" title="أحمر" style="background:#ff7a7a"></button>
-            <button type="button" class="bp-dot" data-slot="p1" data-color="green" title="أخضر" style="background:#7ee2a0"></button>
-            <button type="button" class="bp-dot" data-slot="p1" data-color="purple" title="بنفسجي" style="background:#c99aff"></button>
-            <span class="note" style="margin:0">😀 الأيقونة:</span>
-            <button type="button" class="ghostbtn bp-ic" data-slot="p1" data-icon="⭐">⭐</button>
-            <button type="button" class="ghostbtn bp-ic" data-slot="p1" data-icon="⚽">⚽</button>
-            <button type="button" class="ghostbtn bp-ic" data-slot="p1" data-icon="❤️">❤️</button>
-            <button type="button" class="ghostbtn bp-ic" data-slot="p1" data-icon="🎬">🎬</button>
-            <button type="button" class="ghostbtn bp-ic" data-slot="p1" data-icon="🎵">🎵</button>
-          </div>
         </div>
         <div id="name2wrap">
           <label class="f" for="name2">اللاعب التاني</label>
           <input type="text" id="name2" placeholder="اسم اللاعب التاني" maxlength="20" />
-          <div class="bp-pick" data-slot="p2" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center">
-            <span class="note" style="margin:0">🎨 اللون:</span>
-            <button type="button" class="bp-dot" data-slot="p2" data-color="gold" title="ذهبي" style="background:#d4af37"></button>
-            <button type="button" class="bp-dot" data-slot="p2" data-color="blue" title="أزرق" style="background:#5ea8ff"></button>
-            <button type="button" class="bp-dot" data-slot="p2" data-color="red" title="أحمر" style="background:#ff7a7a"></button>
-            <button type="button" class="bp-dot" data-slot="p2" data-color="green" title="أخضر" style="background:#7ee2a0"></button>
-            <button type="button" class="bp-dot" data-slot="p2" data-color="purple" title="بنفسجي" style="background:#c99aff"></button>
-            <span class="note" style="margin:0">😀 الأيقونة:</span>
-            <button type="button" class="ghostbtn bp-ic" data-slot="p2" data-icon="⭐">⭐</button>
-            <button type="button" class="ghostbtn bp-ic" data-slot="p2" data-icon="⚽">⚽</button>
-            <button type="button" class="ghostbtn bp-ic" data-slot="p2" data-icon="❤️">❤️</button>
-            <button type="button" class="ghostbtn bp-ic" data-slot="p2" data-icon="🎬">🎬</button>
-            <button type="button" class="ghostbtn bp-ic" data-slot="p2" data-icon="🎵">🎵</button>
-          </div>
+          <select id="p2ProfileSel" class="bp-field" style="margin-top:6px"><option value="">👤 ضيف — اكتب اسم</option></select>
         </div>
       </div>
       <div class="bp-row" style="margin-top:6px"><button type="button" class="ghostbtn" id="blinkClearNamesBtn">🗑 مسح الأسماء المحفوظة</button></div>
@@ -6771,6 +6823,182 @@ var BP_RATED = { stars: 0, fun: null };
 var BP_BLITZ_TIMER = null;
 var BP_FOOD = ["الكشري","الكبة","التبولة","الكسكسي","المندي","الكبسة","الدولمة","المسخن","المنسف","الكباب","البيتزا","الكرواسون","الباييا","السوشي","النودلز","البرياني","التاكو","البرجر","الموساكا","الباد تاي"];
 var BP_TRAVEL = ["باريس","روما","مدريد","برلين","لندن","طوكيو","بكين","نيودلهي","برازيليا","بوينس آيرس","القاهرة","الرياض","أبوظبي","أنقرة","موسكو","أوتاوا","كانبرا","مكسيكو سيتي","أثينا","أمستردام"];
+
+/* ---- local profiles (Batch F, per-device only) ----
+   Static GitHub Pages single file: there is NO server, so profiles live
+   in localStorage on this device only and do NOT sync across phones.
+   Only a password HASH is stored, never the plain password.
+   SHA-256 via crypto.subtle when available; otherwise a synchronous
+   cyrb53 fallback hash (weaker, but this is a local toy account, not
+   a real security boundary). */
+var PROFILES_KEY = "blink_profiles_v1";
+var BP_PROFILE_ICONS = ["⭐","⚽","❤️","🎬","🎵"];
+var BP_PROFILE_COLORS = ["gold","blue","red","green","purple"];
+var bpCurrentProfile = null;
+var bpRegIcon = "⭐", bpRegColor = "gold", bpEditIcon = "⭐", bpEditColor = "gold";
+function bpProfilesGet(){ var d = bpStore(PROFILES_KEY); return (d && d.profiles && Array.isArray(d.profiles)) ? d.profiles : []; }
+function bpProfilesSave(list, lastUser){ var d = { profiles: list }; if (lastUser !== undefined) d.lastUser = lastUser; else { var o = bpStore(PROFILES_KEY); if (o && o.lastUser) d.lastUser = o.lastUser; } bpStore(PROFILES_KEY, d); }
+function bpFindProfile(u){ var l = bpProfilesGet(); for (var i=0;i<l.length;i++) if (l[i].username === u) return l[i]; return null; }
+function bpHashSync(str){ var h1=0xdeadbeef, h2=0x41c6ce57; for (var i=0;i<str.length;i++){ var ch=str.charCodeAt(i); h1=Math.imul(h1^ch,2654435761); h2=Math.imul(h2^ch,1597334677); } h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909); h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909); return (h2>>>0).toString(16)+(h1>>>0).toString(16); }
+function bpHashPass(pass, cb){
+  try {
+    if (window.crypto && crypto.subtle && crypto.subtle.digest && typeof TextEncoder !== "undefined"){
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode("blink-profile:" + pass)).then(function(buf){
+        var a = new Uint8Array(buf), s = "sha256:";
+        for (var i=0;i<a.length;i++) s += ("0"+a[i].toString(16)).slice(-2);
+        cb(s);
+      }).catch(function(){ cb("fb:" + bpHashSync("blink-profile:" + pass)); });
+      return;
+    }
+  } catch(e){}
+  cb("fb:" + bpHashSync("blink-profile:" + pass));
+}
+function bpCompactPickers(iconRowId, colorRowId, getIcon, setIcon, getColor, setColor){
+  var ir = document.getElementById(iconRowId), cr = document.getElementById(colorRowId);
+  if (ir){ ir.innerHTML = BP_PROFILE_ICONS.map(function(ic){ return '<button type="button" class="bp-mini" data-icon="'+ic+'">'+ic+'</button>'; }).join(""); ir.addEventListener("click", function(e){ var b = e.target.closest("[data-icon]"); if (!b) return; setIcon(b.getAttribute("data-icon")); bpMarkCompact(iconRowId, getIcon()); }); }
+  if (cr){ cr.innerHTML = BP_PROFILE_COLORS.map(function(c){ return '<button type="button" class="bp-mini" data-color="'+c+'" title="'+c+'" style="background:'+((typeof BP_COLORS!=="undefined"&&BP_COLORS[c])||"#d4af37")+'"></button>'; }).join(""); cr.addEventListener("click", function(e){ var b = e.target.closest("[data-color]"); if (!b) return; setColor(b.getAttribute("data-color")); bpMarkCompact(colorRowId, getColor()); }); }
+  bpMarkCompact(iconRowId, getIcon()); bpMarkCompact(colorRowId, getColor());
+}
+function bpMarkCompact(rowId, val){
+  var row = document.getElementById(rowId); if (!row) return;
+  row.querySelectorAll(".bp-mini").forEach(function(b){
+    var v = b.getAttribute("data-icon") || b.getAttribute("data-color");
+    b.classList.toggle("sel", v === val);
+  });
+}
+function bpSyncPlayersFromProfiles(){
+  try {
+    var pl = bpPlayersGet();
+    if (bpCurrentProfile){ var pr = bpFindProfile(bpCurrentProfile); if (pr) pl.p1 = { color: pr.color, icon: pr.icon }; }
+    var sel = document.getElementById("p2ProfileSel");
+    if (sel && sel.value){ var pr2 = bpFindProfile(sel.value); if (pr2) pl.p2 = { color: pr2.color, icon: pr2.icon }; }
+    bpPlayersSave(pl);
+  } catch(e){}
+}
+function bpApplyProfileToHome(){
+  try {
+    var pr = bpCurrentProfile ? bpFindProfile(bpCurrentProfile) : null;
+    var n1 = document.getElementById("name1");
+    if (pr && n1) n1.value = pr.username;
+    bpSyncPlayersFromProfiles();
+    if (typeof bpRenderHome === "function") bpRenderHome();
+  } catch(e){}
+}
+function bpShowGateView(view){
+  ["bpLoginView","bpRegisterView","bpEditView"].forEach(function(id){
+    var el = document.getElementById(id); if (el) el.classList.toggle("hidden", id !== view);
+  });
+  var gate = document.getElementById("bpGate"), bar = document.getElementById("bpProfileBar");
+  if (gate) gate.classList.toggle("hidden", view === "loggedin");
+  if (bar) bar.classList.toggle("hidden", view !== "loggedin");
+  if (view === "loggedin"){
+    var pr = bpFindProfile(bpCurrentProfile), who = document.getElementById("bpWho");
+    if (who && pr){ who.innerHTML = ""; var ic = document.createElement("span"); ic.textContent = pr.icon + " "; var nm = document.createElement("span"); nm.textContent = pr.username; nm.style.color = (typeof BP_COLORS!=="undefined"&&BP_COLORS[pr.color])||"#d4af37"; who.appendChild(ic); who.appendChild(nm); }
+  }
+}
+function bpRefreshP2Select(){
+  var sel = document.getElementById("p2ProfileSel"); if (!sel) return;
+  var cur = sel.value; sel.innerHTML = '<option value="">👤 ضيف — اكتب اسم</option>';
+  bpProfilesGet().forEach(function(pr){
+    if (bpCurrentProfile && pr.username === bpCurrentProfile) return;
+    var o = document.createElement("option"); o.value = pr.username; o.textContent = pr.icon + " " + pr.username; sel.appendChild(o);
+  });
+  if (cur){ var ok = false; for (var i=0;i<sel.options.length;i++) if (sel.options[i].value === cur) ok = true; sel.value = ok ? cur : ""; }
+}
+function bpRefreshSavedUsers(){
+  var box = document.getElementById("bpSavedUsers"); if (!box) return;
+  var list = bpProfilesGet(), last = null;
+  try { var d = bpStore(PROFILES_KEY); last = d && d.lastUser; } catch(e){}
+  box.innerHTML = "";
+  list.forEach(function(pr){
+    var b = document.createElement("button"); b.type = "button"; b.className = "bp-saveduser" + (last === pr.username ? " sel" : ""); b.textContent = pr.icon + " " + pr.username;
+    b.addEventListener("click", function(){
+      var u = document.getElementById("bpLoginUser"); if (u) u.value = pr.username;
+      box.querySelectorAll(".bp-saveduser").forEach(function(x){ x.classList.toggle("sel", x === b); });
+      var pw = document.getElementById("bpLoginPass"); if (pw) pw.focus();
+    });
+    box.appendChild(b);
+  });
+}
+function bpDoLogin(username, pass){
+  var err = document.getElementById("bpLoginErr");
+  var pr = bpFindProfile(username);
+  if (!pr){ if (err) err.textContent = "مفيش حساب بالاسم ده — سجّل حساب جديد."; return; }
+  bpHashPass(pass, function(h){
+    if (h !== pr.passHash){ if (err) err.textContent = "كلمة السر غلط، حاول تاني"; return; }
+    bpCurrentProfile = pr.username;
+    bpProfilesSave(bpProfilesGet(), pr.username);
+    if (err) err.textContent = "";
+    bpShowGateView("loggedin"); bpRefreshP2Select(); bpApplyProfileToHome();
+    try { bpToast("👋 أهلاً " + pr.username); } catch(e){}
+  });
+}
+function bpProfilesInit(){
+  try {
+    var list = bpProfilesGet();
+    bpCompactPickers("bpRegIcons","bpRegColors", function(){return bpRegIcon;}, function(v){bpRegIcon=v;}, function(){return bpRegColor;}, function(v){bpRegColor=v;});
+    bpCompactPickers("bpEditIcons","bpEditColors", function(){return bpEditIcon;}, function(v){bpEditIcon=v;}, function(){return bpEditColor;}, function(v){bpEditColor=v;});
+    bpRefreshSavedUsers(); bpRefreshP2Select();
+    var last = null; try { var d = bpStore(PROFILES_KEY); last = d && d.lastUser; } catch(e){}
+    var lu = document.getElementById("bpLoginUser"); if (lu && last) lu.value = last;
+    bpShowGateView(list.length ? "bpLoginView" : "bpRegisterView");
+    var lb = document.getElementById("bpLoginBtn");
+    if (lb) lb.addEventListener("click", function(){ var u = document.getElementById("bpLoginUser"), p = document.getElementById("bpLoginPass"); bpDoLogin(u ? u.value.trim() : "", p ? p.value : ""); });
+    var lp = document.getElementById("bpLoginPass");
+    if (lp) lp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ var u = document.getElementById("bpLoginUser"); bpDoLogin(u ? u.value.trim() : "", lp.value); } });
+    var sr = document.getElementById("bpShowRegisterBtn");
+    if (sr) sr.addEventListener("click", function(){ bpShowGateView("bpRegisterView"); });
+    var sl = document.getElementById("bpShowLoginBtn");
+    if (sl) sl.addEventListener("click", function(){ bpShowGateView("bpLoginView"); });
+    var rb = document.getElementById("bpRegBtn");
+    if (rb) rb.addEventListener("click", function(){
+      var u = document.getElementById("bpRegUser"), p = document.getElementById("bpRegPass"), err = document.getElementById("bpRegErr");
+      var name = u ? u.value.trim() : "", pass = p ? p.value : "";
+      if (name.length < 2){ if (err) err.textContent = "اسم المستخدم لازم يكون حرفين على الأقل."; return; }
+      if (pass.length < 4){ if (err) err.textContent = "كلمة السر لازم تكون ٤ حروف على الأقل."; return; }
+      if (bpFindProfile(name)){ if (err) err.textContent = "الاسم ده متسجّل قبل كده — اختار اسم تاني أو ادخل بيه."; return; }
+      bpHashPass(pass, function(h){
+        var l2 = bpProfilesGet(); l2.push({ username: name, passHash: h, icon: bpRegIcon, color: bpRegColor });
+        bpProfilesSave(l2, name); bpCurrentProfile = name;
+        if (err) err.textContent = "";
+        bpShowGateView("loggedin"); bpRefreshSavedUsers(); bpRefreshP2Select(); bpApplyProfileToHome();
+        try { bpToast("🎉 اتعمل حسابك يا " + name); } catch(e){}
+      });
+    });
+    var lo = document.getElementById("bpLogoutBtn");
+    if (lo) lo.addEventListener("click", function(){
+      bpCurrentProfile = null; bpShowGateView("bpLoginView"); bpRefreshSavedUsers();
+      var pw = document.getElementById("bpLoginPass"); if (pw) pw.value = "";
+      try { bpToast("👋 خرجت من الحساب"); } catch(e){}
+    });
+    var eb = document.getElementById("bpEditProfileBtn");
+    if (eb) eb.addEventListener("click", function(){
+      var pr = bpFindProfile(bpCurrentProfile); if (!pr) return;
+      bpEditIcon = pr.icon; bpEditColor = pr.color;
+      bpMarkCompact("bpEditIcons", bpEditIcon); bpMarkCompact("bpEditColors", bpEditColor);
+      var ep = document.getElementById("bpEditPass"); if (ep) ep.value = "";
+      bpShowGateView("bpEditView");
+    });
+    var ec = document.getElementById("bpEditCancelBtn");
+    if (ec) ec.addEventListener("click", function(){ bpShowGateView("loggedin"); });
+    var es = document.getElementById("bpEditSaveBtn");
+    if (es) es.addEventListener("click", function(){
+      var pr = bpFindProfile(bpCurrentProfile); if (!pr) return;
+      var ep = document.getElementById("bpEditPass"), err = document.getElementById("bpEditErr");
+      var np = ep ? ep.value : "";
+      function finish(){ pr.icon = bpEditIcon; pr.color = bpEditColor; var l2 = bpProfilesGet(); for (var i=0;i<l2.length;i++) if (l2[i].username === pr.username) l2[i] = pr; bpProfilesSave(l2); if (err) err.textContent = ""; bpShowGateView("loggedin"); bpRefreshSavedUsers(); bpRefreshP2Select(); bpApplyProfileToHome(); try { bpToast("✅ اتعدّل البروفايل"); } catch(e){} }
+      if (np){ if (np.length < 4){ if (err) err.textContent = "كلمة السر الجديدة لازم تكون ٤ حروف على الأقل."; return; } bpHashPass(np, function(h){ pr.passHash = h; finish(); }); }
+      else finish();
+    });
+    var p2 = document.getElementById("p2ProfileSel");
+    if (p2) p2.addEventListener("change", function(){
+      var n2 = document.getElementById("name2");
+      if (p2.value){ var pr = bpFindProfile(p2.value); if (pr && n2) n2.value = pr.username; }
+      bpSyncPlayersFromProfiles();
+    });
+  } catch(e){}
+}
+
 /* ---- init ---- */
 (function(){
   try {
@@ -6792,6 +7020,7 @@ var BP_TRAVEL = ["باريس","روما","مدريد","برلين","لندن","�
     if (tb && POOLS.foodtravel) tb.innerHTML += '<span class="chip">🍽️ أكل وسفر <b>' + POOLS.foodtravel.length + '</b> سؤال — مجموعة بداية</span>';
     document.querySelectorAll("[data-count]").forEach(function(el){ if (el.getAttribute("data-count") === "foodtravel") el.textContent = POOLS.foodtravel.length + " سؤال — مجموعة بداية"; });
     bpRestoreNames();
+    try { bpProfilesInit(); } catch(e){}
     bpApplyPickers();
     var cnb = document.getElementById("blinkClearNamesBtn"); if (cnb) cnb.addEventListener("click", function(){ try { localStorage.removeItem(NAMES_KEY); } catch(e){} var a1 = document.getElementById("name1"), a2 = document.getElementById("name2"); if (a1) a1.value = ""; if (a2) a2.value = ""; bpToast("🗑 اتمسحت الأسماء المحفوظة"); });
     var bb = document.getElementById("blinkBlitzBtn"); if (bb) bb.addEventListener("click", bpStartBlitz);
