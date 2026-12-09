@@ -265,6 +265,11 @@
 #bpFloatBar{position:fixed;top:10px;left:10px;z-index:9999;display:flex;gap:6px;padding:5px;border:1px solid rgba(212,175,55,.55);border-radius:999px;background:rgba(8,8,12,.78);box-shadow:0 4px 16px rgba(0,0,0,.5);}
 #bpFloatBar .floatbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(212,175,55,.6);background:rgba(255,255,255,.06);color:#f5d76e;font-size:18px;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
 #bpFloatBar .floatbtn.sel{background:linear-gradient(135deg,#f7dc7d,#d4af37 55%,#b8912a);color:#191104;border-color:#f5d76e;}
+/* ---- help modal (2026-12-09): help is a popup only, adds zero height to the page ---- */
+#blinkHelpPanel{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72);}
+#blinkHelpPanel.hidden{display:none;}
+#blinkHelpPanel .helpbox{position:relative;max-width:560px;width:92vw;max-height:80vh;overflow-y:auto;padding:18px;border:1px solid rgba(212,175,55,.55);border-radius:14px;background:#14100a;color:#f5e9c8;line-height:1.9;box-shadow:0 10px 40px rgba(0,0,0,.7);}
+#blinkHelpPanel .helpclose{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(212,175,55,.6);background:rgba(255,255,255,.06);color:#f5d76e;font-size:16px;line-height:1;cursor:pointer;}
 /* ---- gold selection (Batch F): a selected item is unmistakably gold ---- */
 .pill.sel:not(.diff-hard):not(.diff-legend), .cat.sel, .ghostbtn.sel, #blinkBlitzBtn.sel{
   background:linear-gradient(135deg,#f7dc7d,#d4af37 55%,#b8912a) !important;
@@ -331,6 +336,23 @@ input[type="text"]{padding:9px 12px}
 </head>
 <body>
 <div id="bpFloatBar" role="toolbar" aria-label="أدوات سريعة"><button type="button" class="floatbtn sel" id="blinkMuteBtn" title="الصوت: شغال">🔊</button><button type="button" class="floatbtn" id="bkMusicBtn" title="الموسيقى: مقفولة">🎵</button><button type="button" class="floatbtn" id="bkBigTextBtn" title="نص كبير: مقفول">🔍</button><button type="button" class="floatbtn" id="blinkHelpBtn" title="إزاي تلعب؟">❓</button></div>
+<div id="blinkHelpPanel" class="hidden" role="dialog" aria-modal="true" aria-label="إزاي تلعب؟">
+        <div class="helpbox">
+        <button type="button" class="helpclose" id="blinkHelpCloseBtn" aria-label="إغلاق الشرح">✕</button>
+
+        <b>❓ إزاي تلعب؟</b><br/>
+        👫 <b>لاعبين — بالتناوب:</b> العبوا على موبايل واحد، كل سؤال لواحد فيكم.<br/>
+        🌐 <b>أونلاين — غرفة لايف:</b> كل واحد من موبايله، نفس السؤال في نفس الوقت، وأسرع صح بياخد بونص.<br/>
+        🙋 <b>لاعب واحد:</b> العب لوحدك واجمع نقط على قد ما تقدر.<br/>
+        🔑 <b>باسورد تشالنج:</b> ٤ لاعبين فريقين، خمّنوا كلمة السر من التلميحات.<br/>
+        🕵️ <b>المحتال:</b> واحد فيكم محتال ومش عارف الكلمة — اكتشفوه.<br/>
+        🎭 <b>فيباج:</b> اكتب إجابة كدابة مقنعة وخلّي الباقيين يصدّقوها.<br/>
+        😂 <b>كويبلاش:</b> أضحك إجابة تكسب التصويت.<br/>
+        🤝 <b>تعاوني:</b> أنتوا الاتنين فريق واحد ضد الوقت.<br/>
+        🌐 <b>كود الغرفة ولينك الدعوة:</b> المضيف يعمل غرفة من «أونلاين» وياخد كود من ٦ أرقام، يبعته لصحابه أو يبعت لينك الدعوة — اللي يدخل من اللينك بيدخل الغرفة على طول.
+              </div>
+      </div>
+
 <div class="blink-particles" id="blinkParticles" aria-hidden="true"></div>
 <div class="wrap">
 
@@ -511,18 +533,7 @@ input[type="text"]{padding:9px 12px}
       <h3 style="margin:14px 0 6px">🕘 آخر المباريات</h3>
       <div id="blinkRecent"></div>
       <div class="bp-row" style="margin-top:12px"><button type="button" class="ghostbtn hidden" id="blinkResumeBtn">▶ كمّل الماتش اللي فات</button></div>
-      <div id="blinkHelpPanel" class="hidden" style="margin-top:10px;padding:10px;border:1px solid rgba(212,175,55,.35);border-radius:12px;line-height:1.9">
-        <b>❓ إزاي تلعب؟</b><br/>
-        👫 <b>لاعبين — بالتناوب:</b> العبوا على موبايل واحد، كل سؤال لواحد فيكم.<br/>
-        🌐 <b>أونلاين — غرفة لايف:</b> كل واحد من موبايله، نفس السؤال في نفس الوقت، وأسرع صح بياخد بونص.<br/>
-        🙋 <b>لاعب واحد:</b> العب لوحدك واجمع نقط على قد ما تقدر.<br/>
-        🔑 <b>باسورد تشالنج:</b> ٤ لاعبين فريقين، خمّنوا كلمة السر من التلميحات.<br/>
-        🕵️ <b>المحتال:</b> واحد فيكم محتال ومش عارف الكلمة — اكتشفوه.<br/>
-        🎭 <b>فيباج:</b> اكتب إجابة كدابة مقنعة وخلّي الباقيين يصدّقوها.<br/>
-        😂 <b>كويبلاش:</b> أضحك إجابة تكسب التصويت.<br/>
-        🤝 <b>تعاوني:</b> أنتوا الاتنين فريق واحد ضد الوقت.<br/>
-        🌐 <b>كود الغرفة ولينك الدعوة:</b> المضيف يعمل غرفة من «أونلاين» وياخد كود من ٦ أرقام، يبعته لصحابه أو يبعت لينك الدعوة — اللي يدخل من اللينك بيدخل الغرفة على طول.
-      </div>
+      
       <p class="note">النتائج والإنجازات محفوظة على موبايلك بس (أوفلاين) — مش بتتبعت لأي سيرفر.</p>
     </div>
 
@@ -8902,7 +8913,9 @@ bkInitMusic();
     document.querySelectorAll("#blinkBotDiffRow .pill").forEach(function(b){ b.addEventListener("click", function(){ document.querySelectorAll("#blinkBotDiffRow .pill").forEach(function(x){ x.classList.remove("sel"); }); b.classList.add("sel"); BP_BOT.diff = b.getAttribute("data-botdiff") || "medium"; }); });
     try { bpChallengeParse(); } catch(e){}
     document.querySelectorAll("#artModesRow .pill").forEach(function(b){ b.addEventListener("click", function(){ var m = b.getAttribute("data-artmode"); BP_ART_MODE = (BP_ART_MODE === m) ? null : m; bpSyncSubCats(); }); });
-    var hb = document.getElementById("blinkHelpBtn"); if (hb) hb.addEventListener("click", function(){ var hp = document.getElementById("blinkHelpPanel"); if (hp){ hp.classList.toggle("hidden"); if (!hp.classList.contains("hidden")){ try { hp.scrollIntoView({behavior:"smooth", block:"nearest"}); } catch(e){} } } });
+    var hb = document.getElementById("blinkHelpBtn"); if (hb) hb.addEventListener("click", function(){ var hp = document.getElementById("blinkHelpPanel"); if (hp) hp.classList.toggle("hidden"); });
+    var hcb = document.getElementById("blinkHelpCloseBtn"); if (hcb) hcb.addEventListener("click", function(){ var hp = document.getElementById("blinkHelpPanel"); if (hp) hp.classList.add("hidden"); });
+    var hpm = document.getElementById("blinkHelpPanel"); if (hpm) hpm.addEventListener("click", function(e){ if (e.target === hpm) hpm.classList.add("hidden"); });
     var rbb = document.getElementById("blinkResumeBtn"); if (rbb) rbb.addEventListener("click", bpResumeGame);
     document.querySelectorAll(".bp-pick").forEach(function(pk){
       pk.addEventListener("click", function(e){
