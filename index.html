@@ -377,6 +377,19 @@ footer{margin-top:14px}
 .quickmodes{display:flex;gap:8px;margin-top:8px}
 .quickmodes .pill{flex:1}
 </style>
+<style>
+/* ---- declutter (2026-12-09): صفحة أقل زحمة ---- */
+.wrap{padding:12px 12px 28px !important;}
+.card{padding:14px !important;margin-top:12px !important;}
+.note{font-size:.82rem !important;line-height:1.6 !important;margin-top:6px !important;}
+h2{font-size:1.12rem !important;margin:0 0 8px !important;}
+h3{font-size:1rem !important;margin:10px 0 6px !important;}
+.hero{padding:4px 6px 0 !important;}
+.heroframe{margin-bottom:8px !important;}
+.heroimg{max-height:110px !important;object-fit:cover !important;}
+.rowbtns{gap:6px !important;}
+label.f{margin:8px 0 4px !important;}
+</style>
 </head>
 <body>
 <div id="bpFloatBar" role="toolbar" aria-label="أدوات سريعة"><button type="button" class="floatbtn sel" id="blinkMuteBtn" title="الصوت: شغال">🔊</button><button type="button" class="floatbtn" id="bkMusicBtn" title="الموسيقى: مقفولة">🎵</button><button type="button" class="floatbtn" id="bkBigTextBtn" title="نص كبير: مقفول">🔍</button><button type="button" class="floatbtn" id="blinkHelpBtn" title="إزاي تلعب؟">❓</button><button type="button" class="floatbtn" id="bjCustomOpenBtn" title="أضيفي سؤال">➕</button></div>
@@ -422,8 +435,8 @@ footer{margin-top:14px}
         <div class="herobadge" id="heroBadge">✦ قسم الكورة — أسئلة أصعب ومزاد أشرس ✦</div>
       </div>
       <h1><img class="blink-logo" src="data:image/webp;base64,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"" alt="شعار بلينك" /> لعبة <span class="goldtext">بلينك</span> ✨</h1>
-      <p class="sub">— الإصدار الذهبي الفاخر · أسئلة أصعب · أفلام وصور · غرفة لايف لحد ١٠ لاعبين —</p>
-      <p>العبوا لايف في غرفة واحدة من ٢ لـ ١٠ لاعبين — نفس السؤال في نفس الوقت، وأسرع صح ليه نقطة سرعة. 🎉</p>
+      <p class="sub">الإصدار الذهبي الفاخر · غرفة لايف لحد ١٠ لاعبين</p>
+      
       <div class="totalbar" id="totalbar"></div>
     </div>
 
@@ -435,7 +448,7 @@ footer{margin-top:14px}
         <button type="button" class="ghostbtn" id="bpLogoutBtn" style="width:auto;margin-top:0;padding:8px 14px">🚪 تسجيل خروج</button>
       </div>
       <div id="bpGate">
-        <p class="note" style="margin-top:0">الحساب محفوظ على جهازك بس، مش على سيرفر — كل موبايل ليه حساباته الخاصة.</p>
+        <p class="note" style="margin-top:0">الحساب محفوظ على جهازك بس.</p>
         <div id="bpLoginView">
           <label class="f" for="bpLoginUser">اسم المستخدم</label>
           <div class="bp-compact" id="bpSavedUsers" style="margin-bottom:4px"></div>
@@ -509,11 +522,11 @@ footer{margin-top:14px}
         <div class="grid2" id="partyNames"></div>
         <div style="margin-top:12px" id="tourneyWrap">
           <button type="button" class="pill" id="blinkTourneyToggle">🏆 التورنمنت المصغّر — ٤ لاعبين (نصف نهائي + نهائي)</button>
-          <p class="note">تورنمنت أوفلاين: نصف نهائي ١ ضد ٢ و٣ ضد ٤، والفائزان يلعبان النهائي — ٥ أسئلة في كل ماتش.</p>
+          <p class="note">تورنمنت أوفلاين: نصف نهائي ثم النهائي — ٥ أسئلة في كل ماتش.</p>
         </div>
       </div>
       <div id="pwPanel" class="hidden">
-        <p class="note" style="margin-top:0">🔑 <b>باسورد تشالنج:</b> ٤ لاعبين، فريقين (٢ ضد ٢). لاعب كورة سري واحد للفريقين — واحد من كل فريق بيلمّح بكلمة واحدة وزميله يخمّن.</p>
+        <p class="note" style="margin-top:0">🔑 <b>باسورد تشالنج:</b> ٤ لاعبين، فريقين (٢ ضد ٢).</p>
         <div class="grid2">
           <div>
             <label class="f" for="pwName1">🔵 الفريق الأول — اللاعب ١</label>
@@ -547,16 +560,16 @@ footer{margin-top:14px}
         </div>
         <div class="onlinebox">
           <h3>🎲 الخطوة ١ — واحد فيكم يعمل غرفة (المضيف)</h3>
-          <p class="note" style="margin-top:0">المضيف بيختار عدد اللاعبين والقسم والصعوبة وعدد الجولات، وبيبدأ الماتش.</p>
+          <p class="note" style="margin-top:0">المضيف يختار الإعدادات ويبدأ الماتش.</p>
           <button type="button" class="ghostbtn" id="createRoomBtn" style="margin-top:0">🎲 اعمل غرفة جديدة</button>
           <div id="roomCodeBox" class="hidden">
             <div class="codebig" id="roomCode">------</div>
             <div id="inviteBox" class="hidden">
-              <p class="note" style="margin-top:0">🔗 <b>لينك دعوة جاهز:</b> انسخ اللينك ده وابعته لأي لاعب — يدوس عليه يدخل الغرفة على طول من غير ما يكتب الكود:</p>
+              <p class="note" style="margin-top:0">🔗 <b>لينك الدعوة:</b> انسخه وابعته:</p>
               <div class="invitelink" id="inviteLink"></div>
               <button type="button" class="ghostbtn" id="copyInviteBtn">📋 انسخ لينك الدعوة</button>
             </div>
-            <p class="note">أو ابعت الكود نفسه، واللاعب يفتح اللعبة ويكتبه في «ادخل غرفة» تحت.</p>
+            <p class="note">أو ابعت الكود.</p>
           </div>
           <div class="lobby" id="lobbyBox"></div>
         </div>
@@ -565,9 +578,9 @@ footer{margin-top:14px}
           <label class="f" for="joinCode" style="margin-top:0">كود الغرفة</label>
           <input type="text" id="joinCode" placeholder="اكتب الكود المكوّن من ٦ أرقام" maxlength="6" inputmode="numeric" autocomplete="off" />
           <button type="button" class="ghostbtn" id="joinRoomBtn">🚪 ادخل الغرفة</button>
-          <p class="note" style="margin-top:8px">وصلت من لينك دعوة؟ يبقى أنت دخلت خلاص — متعملش حاجة، استنى المضيف يبدأ.</p>
+          <p class="note" style="margin-top:8px">دخلت من لينك؟ استنى المضيف يبدأ.</p>
         </div>
-        <p class="note" id="netStatus">📱 في الوضع الأونلاين: كل واحد يكتب <b>اسمه هو</b> في خانة «اللاعب الأول» بس، وكل الموبايلات لازم تفضل متصلة بالنت.</p>
+        <p class="note" id="netStatus">كل واحد يكتب اسمه في «اللاعب الأول» بس.</p>
       </div>
     </div>
 
@@ -587,7 +600,7 @@ footer{margin-top:14px}
       <div id="blinkRecent"></div>
       <div class="bp-row" style="margin-top:12px"><button type="button" class="ghostbtn hidden" id="blinkResumeBtn">▶ كمّل الماتش اللي فات</button></div>
       
-      <p class="note">النتائج والإنجازات محفوظة على موبايلك بس (أوفلاين) — مش بتتبعت لأي سيرفر.</p>
+      <p class="note">النتائج محفوظة على موبايلك بس.</p>
       </div>
     </div>
 
@@ -670,12 +683,12 @@ footer{margin-top:14px}
         </div>
         <button type="button" class="ghostbtn" id="blinkBotBtn" style="margin-top:8px">🤖 العب ضد بوت بلينك</button>
       </div>
-      <p class="note">⚡ تحدي سريع: ٦٠ ثانية بس — جاوب صح على قد ما تقدر. كل لاعب عنده ٣ وسائل مساعدة: <b>50/50</b> و<b>تلميح</b> و<b>تخطي</b>، و٣ صح ورا بعض = نقطة بونص 🔥.</p>
+      <p class="note">⚡ تحدي سريع: ٦٠ ثانية — جاوب صح على قد ما تقدر.</p>
     </div>
 
     <div class="card" id="partyGamesSec">
       <h2>🎉 ألعاب جماعية</h2>
-      <p class="note">ألعاب جماعية على موبايل واحد مع صحابك — ما عدا الباسورد تشالنج، اللي ممكن كمان يتلعب أونلاين.</p>
+      <p class="note">ألعاب جماعية على موبايل واحد مع صحابك.</p>
       <div class="rowbtns" id="partyGamesRow">
         <button type="button" class="pill" data-mode="password">🔑 باسورد تشالنج — فرق ٢ ضد ٢</button>
         <button type="button" class="pill" data-mode="imposter">🕵️ المحتال — ٤ لـ ٥ لاعبين</button>
@@ -1414,7 +1427,15 @@ var UCL = parseLines(`
 2022|ريال مدريد
 2023|مانشستر سيتي
 2024|ريال مدريد
-`, function(p){ return { y:p[0], w:p[1] }; });
+
+1961|بنفيكا
+1962|بنفيكا
+1967|سلتيك
+1970|فاينورد
+1979|نوتينغهام فورست
+1980|نوتينغهام فورست
+1983|هامبورغ
+1986|ستيوا بوخارست`, function(p){ return { y:p[0], w:p[1] }; });
 
 /* Ballon d'Or: year|player */
 var BALLON = parseLines(`
@@ -1462,7 +1483,20 @@ var BALLON = parseLines(`
 2022|كريم بنزيما
 2023|ليونيل ميسي
 2024|رودري
-`, function(p){ return { y:p[0], w:p[1] }; });
+
+1957|ألفريدو دي ستيفانو
+1958|ريموند كوبا
+1959|ألفريدو دي ستيفانو
+1961|عمر سيفوري
+1963|ليف ياشين
+1964|دينيس لو
+1965|أوزيبيو
+1967|فلوريان ألبرت
+1969|جياني ريفيرا
+1970|غيرد مولر
+1975|أوليغ بلوخين
+1991|جان بيير بابان
+1993|روبرتو باجيو`, function(p){ return { y:p[0], w:p[1] }; });
 
 /* AFCON: year|winner|host */
 var AFCON = parseLines(`
@@ -4051,7 +4085,7 @@ function bpSelectMode(mode, pill){
     : ui.mode === "solo"
     ? "في وضع اللاعب الواحد: جاوب لوحدك واجمع نقط على قد ما تقدر — مع وسائل مساعدة وسلسلة إجابات صح بتديك نقط زيادة."
     : ui.mode === "online"
-    ? "في الوضع الأونلاين: غرفة واحدة من ٢ لـ ١٠ لاعبين، كل واحد من موبايله — وكلّكم بتجاوبوا على نفس السؤال في نفس الوقت، واللي يجاوب صح ياخد النقطة. المضيف يعمل الغرفة ويبعت لينك الدعوة، والباقي يدخلوا من اللينك على طول. ولو فعّلت «باسورد تشالنج» تحت، الغرفة تبقى فرق ٢ ضد ٢."
+    ? "أونلاين: غرفة ٢ لـ ١٠ لاعبين، نفس السؤال في نفس الوقت، وأسرع صح بياخد بونص. المضيف يبعت لينك الدعوة."
     : ui.mode === "password"
     ? "باسورد تشالنج على موبايل واحد: ٤ لاعبين فريقين. اللاعب السري (لاعب كورة) واحد للفريقين — اللي يعرفه من كل فريق يلمّح بكلمة واحدة وزميله يخمّن، وكل فريق ليه تايمر ودوره بييجي بالتناوب، والنقطة لفريق اللي يخمّن صح."
     : ui.mode === "auction"
@@ -5117,7 +5151,7 @@ function hostApplyBid(pid, action){
 }
 /* ---- المزاد: كتابة الأسماء + تحقق تلقائي ---- */
 function normName(t){
-  return String(t || "").toLowerCase().replace(/[ً-ٰٟ]/g, "").replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ـ/g, "").replace(/\s+/g, " ").trim();
+  return String(t || "").toLowerCase().replace(/[ً-ٰٟ]/g, "").replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ی/g, "ي").replace(/ک/g, "ك").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ـ/g, "").replace(/[.,،؛:!?؟"'()\[\]{}«»\-_/\\|@#$%^*+=~`]/g, " ").replace(/\s+/g, " ").trim();
 }
 function stripAl(w){ return w.indexOf("ال") === 0 && w.length > 3 ? w.slice(2) : w; }
 /* ألقاب وأسماء مختصرة مقبولة لبعض الأسامي المشهورة */
@@ -5292,6 +5326,12 @@ function matchOne(list, used, typed){
       if (used[j]) continue;
       var sp = normName(list[j]).split(" ").filter(Boolean).map(stripAl);
       if (sp.indexOf(tw) >= 0 && wordFreq[tw] === 1) return j;
+    }
+    /* كلمة واحدة = آخر كلمة في الاسم (زي "صلاح" من "محمد صلاح" أو "سيناء" من "شمال سيناء") */
+    for (j = 0; j < list.length; j++){
+      if (used[j]) continue;
+      var ws2 = normName(list[j]).split(" ").filter(Boolean).map(stripAl);
+      if (ws2.length > 1 && tw.length >= 4 && ws2[ws2.length - 1] === tw) return j;
     }
   }
   if (tn.length >= 4){
@@ -7284,105 +7324,105 @@ function bpProfilesInit(){
 /* ---- أسئلة المزاد العامة: 16 سؤال (8 حروف + 8 تصنيفات) ---- */
 var GEN_AUCTION = [
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «م»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «م»", target:5, fmt:"المزاد", aucKind:"letter", letter:"م",
-    list:["محمد","مدرسة","مسجد","مصر","ماء","موز","مكتب","مدينة","مطار","ملعب","موسيقى","محبة","مرآة","مفتاح","مائدة","منزل","مزرعة","معدن","مشمش","مانجو","مروحة","مصباح"] },
+    list:["محمد","مدرسة","مسجد","مصر","ماء","موز","مكتب","مدينة","مطار","ملعب","موسيقى","محبة","مرآة","مفتاح","مائدة","منزل","مزرعة","معدن","مشمش","مانجو","مروحة","مصباح","معلم","مهندس","محامي","مسرح","متحف","مكتبة","مطعم","مخبز","ملابس","موسم","مباراة","مجلة"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ب»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ب»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ب",
-    list:["بيت","باب","بحر","برتقال","بطيخ","بصل","بيض","بنت","بلد","بطة","بقرة","برج","بستان","بطاطس","بلح","بامية","بندق","بريد","بنك","بساط"] },
+    list:["بيت","باب","بحر","برتقال","بطيخ","بصل","بيض","بنت","بلد","بطة","بقرة","برج","بستان","بطاطس","بلح","بامية","بندق","بريد","بنك","بساط","بطل","بحيرة","بلبل","بائع","بناء","بطاقة","بركة","بسمة","بستاني","بدلة","برميل","بذرة"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ت»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ت»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ت",
-    list:["تفاح","تمر","تلفزيون","تليفون","ترمس","تين","توت","تاج","تاجر","تاريخ","تمساح","تنين","تراب","تربة","تعليم","تدريب","تمرين","تحية","ترحيب","تلفاز"] },
+    list:["تفاح","تمر","تلفزيون","تليفون","ترمس","تين","توت","تاج","تاجر","تاريخ","تمساح","تنين","تراب","تربة","تعليم","تدريب","تمرين","تحية","ترحيب","تلفاز","تلميذ","طبيب","تذكرة","تجارة","تحفة","ترجمة","توابل","تلج","ترعة","تمثال","تختة","تفاحة"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «س»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «س»", target:5, fmt:"المزاد", aucKind:"letter", letter:"س",
-    list:["سيارة","سماء","سمك","سوق","سلم","سيف","سكر","سحابة","سفينة","ساعة","سرير","سجادة","سينما","سبورة","سلام","سرعة","سعادة","سفر","ساحل","سكرتير"] },
+    list:["سيارة","سماء","سمك","سوق","سلم","سيف","سكر","سحابة","سفينة","ساعة","سرير","سجادة","سينما","سبورة","سلام","سرعة","سعادة","سفر","ساحل","سكرتير","سماعة","سفير","سائق","ساحة","سحور","سكين","سلك","سمبوسة","سراب","سلامة","سلطة","سهرة"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ك»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ك»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ك",
-    list:["كتاب","كرة","كرسي","كلب","كهرباء","كوب","كعبة","كوكب","كبد","كتف","كف","كأس","كريم","كرز","كوسة","كرنب","كنيسة","كوبري","كهف","كاميرا"] },
+    list:["كتاب","كرة","كرسي","كلب","كهرباء","كوب","كعبة","كوكب","كبد","كتف","كف","كأس","كريم","كرز","كوسة","كرنب","كنيسة","كوبري","كهف","كاميرا","كهربائي","كاتب","كابتن","كشري","كبدة","كعك","كنافة","كركديه","كرامة","كوبرا","كيس","كتكوت"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ش»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ش»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ش",
-    list:["شمس","شجرة","شارع","شاي","شاطئ","شباك","شعر","شمعة","شنطة","شهر","شتاء","شجاعة","شغل","شراب","شطرنج","شعلة","شلال","شمال","شرق","شوكولاتة"] },
+    list:["شمس","شجرة","شارع","شاي","شاطئ","شباك","شعر","شمعة","شنطة","شهر","شتاء","شجاعة","شغل","شراب","شطرنج","شعلة","شلال","شمال","شرق","شوكولاتة","شاب","شابة","شيخ","شرطي","شيف","شريك","شعير","شوفان","شرفة","شمام","شبت","شوق"] },
   { type:"auction", q:"المزاد: جيب أسماء أولاد بتبدأ بحرف «أ»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الأسماء بنفسه في ٤٠ ثانية!", topic:"أسماء أولاد بتبدأ بحرف «أ»", target:5, fmt:"المزاد", aucKind:"letter", letter:"أ",
-    list:["أحمد","أمير","أشرف","أيمن","أنس","أدهم","آدم","أسامة","إبراهيم","إسلام","إياد","أوس","أكرم","أمجد","أنور","أيوب"] },
+    list:["أحمد","أمير","أشرف","أيمن","أنس","أدهم","آدم","أسامة","إبراهيم","إسلام","إياد","أوس","أكرم","أمجد","أنور","أيوب","أبانوب","أسعد","أديب","ألفريد","أندرو","أنطونيوس","أرساني","أرميا"] },
   { type:"auction", q:"المزاد: جيب أسماء بنات بتبدأ بحرف «س»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الأسماء بنفسه في ٤٠ ثانية!", topic:"أسماء بنات بتبدأ بحرف «س»", target:5, fmt:"المزاد", aucKind:"letter", letter:"س",
-    list:["سارة","سلمى","سمر","سلوى","سميرة","سحر","سعاد","سندس","ساجدة"] },
+    list:["سارة","سلمى","سمر","سلوى","سميرة","سحر","سعاد","سندس","ساجدة","سالي","سها","سوزان","سيلفيا","ساندي","سامية","سوزي","سوسن","سماح","سهيلة"] },
     { type:"auction", q:"المزاد: سمّي 5 من «محافظات مصر»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"محافظات مصر", target:5, fmt:"المزاد", aucKind:"list",
     list:["القاهرة","الجيزة","القليوبية","الإسكندرية","البحيرة","مطروح","الدقهلية","كفر الشيخ","الغربية","المنوفية","الشرقية","دمياط","بورسعيد","الإسماعيلية","السويس","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","شمال سيناء","جنوب سيناء"] },
     { type:"auction", q:"المزاد: سمّي 5 من «عواصم محافظات مصر»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"عواصم محافظات مصر", target:5, fmt:"المزاد", aucKind:"list",
     list:["القاهرة","الجيزة","بنها","الإسكندرية","دمنهور","مرسى مطروح","المنصورة","كفر الشيخ","طنطا","شبين الكوم","الزقازيق","دمياط","بورسعيد","الإسماعيلية","السويس","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","الغردقة","الخارجة","العريش","شرم الشيخ"] },
   { type:"auction", q:"المزاد: سمّي 5 من «حيوانات»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"حيوانات", target:5, fmt:"المزاد", aucKind:"list",
-    list:["أسد","نمر","فيل","زرافة","قرد","كلب","قطة","حصان","جمل","بقرة","غنم","ماعز","دجاجة","بطة","أرنب","ثعلب","ذئب","دب","تمساح","ثعبان","سلحفاة","غزال"] },
+    list:["أسد","نمر","فيل","زرافة","قرد","كلب","قطة","حصان","جمل","بقرة","غنم","ماعز","دجاجة","بطة","أرنب","ثعلب","ذئب","دب","تمساح","ثعبان","سلحفاة","غزال","حمار","جاموسة","ضبع","نسر","صقر","بومة","حمامة","عصفور","ديك","طاووس","فأر","حوت","قرش","دلفين","ضفدع","فراشة","نحلة","خفاش","سنجاب","قنفذ"] },
   { type:"auction", q:"المزاد: سمّي 5 من «فواكه»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"فواكه", target:5, fmt:"المزاد", aucKind:"list",
-    list:["تفاح","موز","برتقال","مانجو","عنب","فراولة","بطيخ","شمام","خوخ","مشمش","كرز","تين","رمان","جوافة","كيوي","أناناس","ليمون","يوسفي","برقوق","كمثرى","بابايا","أفوكادو"] },
+    list:["تفاح","موز","برتقال","مانجو","عنب","فراولة","بطيخ","شمام","خوخ","مشمش","كرز","تين","رمان","جوافة","كيوي","أناناس","ليمون","يوسفي","برقوق","كمثرى","بابايا","أفوكادو","توت","بلح","تمر","جوز هند","قشطة","بشملة","حرنكش","كاكا","تين شوكي","عناب","دراق","ليتشي"] },
   { type:"auction", q:"المزاد: سمّي 5 من «أكلات مصرية»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"أكلات مصرية", target:5, fmt:"المزاد", aucKind:"list",
-    list:["كشري","فول","طعمية","ملوخية","محشي","فتة","كبدة","سجق","حواوشي","بامية","قلقاس","ورق عنب","رز معمر","فسيخ","رنجة","بسبوسة","كنافة","أم علي","مهلبية","زلابية","بلح الشام","قطايف"] },
+    list:["كشري","فول","طعمية","ملوخية","محشي","فتة","كبدة","سجق","حواوشي","بامية","قلقاس","ورق عنب","رز معمر","فسيخ","رنجة","بسبوسة","كنافة","أم علي","مهلبية","زلابية","بلح الشام","قطايف","كفتة","شاورما","سمك مشوي","جمبري","مكرونة بالبشاميل","شوربة لسان عصفور","عجة","شكشوكة","بسطرمة","ويكا","خبيزة","سبيط","فراخ مشوية","طاجن بامية"] },
   { type:"auction", q:"المزاد: سمّي 5 من «مدن مصرية»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"مدن مصرية", target:5, fmt:"المزاد", aucKind:"list",
-    list:["القاهرة","الجيزة","الإسكندرية","أسوان","الأقصر","المنصورة","طنطا","الزقازيق","بورسعيد","السويس","الإسماعيلية","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","بنها","دمنهور","كفر الشيخ","شرم الشيخ","الغردقة"] },
+    list:["القاهرة","الجيزة","الإسكندرية","أسوان","الأقصر","المنصورة","طنطا","الزقازيق","بورسعيد","السويس","الإسماعيلية","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","بنها","دمنهور","كفر الشيخ","شرم الشيخ","الغردقة","دمياط","العاشر من رمضان","6 أكتوبر","الشيخ زايد","مرسى مطروح","العريش","دهب","نويبع","طابا","مرسى علم","كفر الدوار","رشيد","المحلة الكبرى","ميت غمر"] },
   { type:"auction", q:"المزاد: سمّي 5 من «مهن»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"مهن", target:5, fmt:"المزاد", aucKind:"list",
-    list:["طبيب","مهندس","معلم","محامي","طيار","شرطي","جندي","طباخ","خباز","نجار","سباك","كهربائي","مزارع","صياد","سائق","صحفي","ممثل","مغني","رسام","كاتب","مصور","حلاق"] },
+    list:["طبيب","مهندس","معلم","محامي","طيار","شرطي","جندي","طباخ","خباز","نجار","سباك","كهربائي","مزارع","صياد","سائق","صحفي","ممثل","مغني","رسام","كاتب","مصور","حلاق","قاضي","محاسب","ممرض","صيدلي","مدرس","خياط","جزار","حداد","ميكانيكي","دهان","بائع","موظف","مدير","مبرمج","مذيع","شاعر"] },
   { type:"auction", q:"المزاد: سمّي 5 من «ألوان»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"ألوان", target:5, fmt:"المزاد", aucKind:"list",
-    list:["أحمر","أزرق","أخضر","أصفر","أسود","أبيض","برتقالي","بنفسجي","وردي","رمادي","بني","ذهبي","فضي","تركوازي","كحلي","بيج","سماوي","قرمزي","زيتوني","مرجاني"] },
+    list:["أحمر","أزرق","أخضر","أصفر","أسود","أبيض","برتقالي","بنفسجي","وردي","رمادي","بني","ذهبي","فضي","تركوازي","كحلي","بيج","سماوي","قرمزي","زيتوني","مرجاني","نيلي","فيروزي","ليموني","خوخي","عنابي","كريمي","موف","فوشيا","نبيتي","عسلي","رصاصي","كستنائي"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ج»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ج»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ج",
-    list:["جمل","جبل","جنة","جرس","جريدة","جزار","جامع","جار","جوع","جليد","جناح","جوهرة","جندي","جاكيت","جوز","جزيرة"] },
+    list:["جمل","جبل","جنة","جرس","جريدة","جزار","جامع","جار","جوع","جليد","جناح","جوهرة","جندي","جاكيت","جوز","جزيرة","جراح","جد","جدة","جسر","جامعة","جلد","جواب","جرح","جراحة","جنازة","جراج","جورب"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ح»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ح»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ح",
-    list:["حصان","حجر","حديقة","حليب","حمام","حرب","حوت","حذاء","حقل","حب","حياة","حارس","حلاق","حساء","حرف","حلوى"] },
+    list:["حصان","حجر","حديقة","حليب","حمام","حرب","حوت","حذاء","حقل","حب","حياة","حارس","حلاق","حساء","حرف","حلوى","حاج","حجة","حديد","حزام","حسن","حسين","حمامة","حمص","حلبة","حجرة"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «خ»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «خ»", target:5, fmt:"المزاد", aucKind:"letter", letter:"خ",
-    list:["خبز","خروف","خشب","خاتم","خال","خالة","خيمة","خير","خوخ","خيار","خس","خرطوم","خزانة","خط","خل","خليج"] },
+    list:["خبز","خروف","خشب","خاتم","خال","خالة","خيمة","خير","خوخ","خيار","خس","خرطوم","خزانة","خط","خل","خليج","خالد","خديجة","خليفة","خادم","خريطة","خريف","خياط","خميس","خضرة"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «د»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «د»", target:5, fmt:"المزاد", aucKind:"letter", letter:"د",
-    list:["دار","دجاجة","دب","دكتور","دفتر","دم","دمعة","دنيا","درب","درس","دعاء","دكان","دلتا","دودة","دين","دائرة"] },
+    list:["دار","دجاجة","دب","دكتور","دفتر","دم","دمعة","دنيا","درب","درس","دعاء","دكان","دلتا","دودة","دين","دائرة","داليا","دبابة","دراجة","دخان","دمشق","دولة","دقيقة","دجاج","دليل"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ر»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ر»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ر",
-    list:["رجل","رمل","ريح","رسالة","رز","رمان","ربيع","رعد","رأس","ركبة","رماد","راديو","رسم","رحلة","رف","رصيف"] },
+    list:["رجل","رمل","ريح","رسالة","رز","رمان","ربيع","رعد","رأس","ركبة","رماد","راديو","رسم","رحلة","رف","رصيف","رامز","رامي","رئيس","راكب","رمال","رائد","راغب","رحمة","رمضان"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ز»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ز»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ز",
-    list:["زهرة","زيت","زيتون","زرافة","زجاج","زوج","زمان","زرع","زحمة","زبادي","زجاجة","زهر","زمزم","زقاق","زنبق","زيتونة"] },
+    list:["زهرة","زيت","زيتون","زرافة","زجاج","زوج","زمان","زرع","زحمة","زبادي","زجاجة","زهر","زمزم","زقاق","زنبق","زيتونة","زائر","زعيم","زلزال","زكريا","زينب","زين"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ص»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ص»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ص",
-    list:["صباح","صديق","صخرة","صلاة","صندوق","صورة","صوت","صقر","صحراء","صابون","صيف","صحن","صيدلية","صنارة","صاروخ","صف"] },
+    list:["صباح","صديق","صخرة","صلاة","صندوق","صورة","صوت","صقر","صحراء","صابون","صيف","صحن","صيدلية","صنارة","صاروخ","صف","صالح","صفاء","صبر","صناعة","صومعة"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ض»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ض»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ض",
-    list:["ضوء","ضيف","ضحك","ضرس","ضباب","ضمير","ضفة","ضرورة","ضربة","ضيق","ضعف","ضمان","ضجيج","ضابط","ضلوع","ضريح"] },
+    list:["ضوء","ضيف","ضحك","ضرس","ضباب","ضمير","ضفة","ضرورة","ضربة","ضيق","ضعف","ضمان","ضجيج","ضابط","ضلوع","ضريح","ضاحية","ضحية","ضلال"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ط»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ط»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ط",
-    list:["طائر","طفل","طريق","طعام","طاولة","طائرة","طين","طباخ","طبيب","طقس","طبل","طبق","طماطم","طلب","طاقة","طول"] },
+    list:["طائر","طفل","طريق","طعام","طاولة","طائرة","طين","طباخ","طبيب","طقس","طبل","طبق","طماطم","طلب","طاقة","طول","طالب","طابور","طارق","طه","طاهر"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ظ»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ظ»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ظ",
-    list:["ظل","ظهر","ظلم","ظرف","ظاهرة","ظبي","ظفر","ظهيرة","ظلام","ظريف","ظن","ظهور","ظلال","ظروف","ظالم","ظهير"] },
+    list:["ظل","ظهر","ظلم","ظرف","ظاهرة","ظبي","ظفر","ظهيرة","ظلام","ظريف","ظن","ظهور","ظلال","ظروف","ظالم","ظهير","ظافر"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ع»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ع»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ع",
-    list:["عين","عصفور","عسل","عائلة","علم","عمل","عمر","عيد","عنب","عش","عطر","عاصفة","عجلة","عظام","عربة","عشب"] },
+    list:["عين","عصفور","عسل","عائلة","علم","عمل","عمر","عيد","عنب","عش","عطر","عاصفة","عجلة","عظام","عربة","عشب","عادل","عاصم","عطية","عربي","عاصمة"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «غ»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «غ»", target:5, fmt:"المزاد", aucKind:"letter", letter:"غ",
-    list:["غابة","غروب","غنم","غيمة","غرفة","غناء","غداء","غضب","غبار","غصن","غواص","غسالة","غرب","غلاف","غزال","غراب"] },
+    list:["غابة","غروب","غنم","غيمة","غرفة","غناء","غداء","غضب","غبار","غصن","غواص","غسالة","غرب","غلاف","غزال","غراب","غادة","غسيل","غازي","غانم"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ف»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ف»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ف",
-    list:["فاكهة","فجر","فراشة","فرح","فستان","فلفل","فم","فن","فندق","فنجان","فرن","فريق","فول","فهد","فأر","فصل"] },
+    list:["فاكهة","فجر","فراشة","فرح","فستان","فلفل","فم","فن","فندق","فنجان","فرن","فريق","فول","فهد","فأر","فصل","فادي","فارس","فؤاد"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ق»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ق»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ق",
-    list:["قمر","قطة","قلب","قلم","قصر","قمح","قهوة","قرية","قرد","قارب","قبعة","قميص","قفص","قناة","قرن","قطن"] },
+    list:["قمر","قطة","قلب","قلم","قصر","قمح","قهوة","قرية","قرد","قارب","قبعة","قميص","قفص","قناة","قرن","قطن","قاضي","قاسم"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ل»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ل»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ل",
-    list:["ليل","ليمون","لون","لعبة","لبن","لسان","لحم","لؤلؤ","لغة","لاعب","ليمونة","ليلة","لباس","لافتة","لوحة","لوز"] },
+    list:["ليل","ليمون","لون","لعبة","لبن","لسان","لحم","لؤلؤ","لغة","لاعب","ليمونة","ليلة","لباس","لافتة","لوحة","لوز","لطفي","لينا","ليلى","لبنى","لميس","لطيفة","لمياء"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ن»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ن»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ن",
-    list:["نهر","نجم","نار","نوم","نسيم","نعمة","نحلة","نخلة","نمر","نور","نبات","نافذة","نجار","نسر","ندى","نزهة"] },
+    list:["نهر","نجم","نار","نوم","نسيم","نعمة","نحلة","نخلة","نمر","نور","نبات","نافذة","نجار","نسر","ندى","نزهة","نبيل","ناصر"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ه»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ه»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ه",
-    list:["هواء","هدية","هاتف","هدهد","هلال","هجرة","هدف","هدوء","هم","هرم","هروب","هندسة","هواية","همسة","هضبة","هرمون"] },
+    list:["هواء","هدية","هاتف","هدهد","هلال","هجرة","هدف","هدوء","هم","هرم","هروب","هندسة","هواية","همسة","هضبة","هرمون","هاني","هدى"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «و»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «و»", target:5, fmt:"المزاد", aucKind:"letter", letter:"و",
-    list:["وردة","وطن","وقت","وجه","ولد","وادي","ورقة","وحش","وعد","ورد","وليد","وسادة","وتر","وظيفة","وفاء","وصول"] },
+    list:["وردة","وطن","وقت","وجه","ولد","وادي","ورقة","وحش","وعد","ورد","وليد","وسادة","وتر","وظيفة","وفاء","وصول","وائل"] },
   { type:"auction", q:"المزاد: جيب كلمات بتبدأ بحرف «ي»", sub:"زايدوا على العدد… واللي يكسب المزاد يكتب الكلمات بنفسه في ٤٠ ثانية!", topic:"كلمات بتبدأ بحرف «ي»", target:5, fmt:"المزاد", aucKind:"letter", letter:"ي",
-    list:["يد","يوم","ياسمين","يوسف","يمين","يقين","ينبوع","يقطين","يمامة","ياقوت","يسار","يونس","يخت","يابسة","يقظة","ياسمينة"] },
+    list:["يد","يوم","ياسمين","يوسف","يمين","يقين","ينبوع","يقطين","يمامة","ياقوت","يسار","يونس","يخت","يابسة","يقظة","ياسمينة","ياسر","يحيى","يعقوب","ياسين"] },
   { type:"auction", q:"المزاد: سمّي 5 من «خضار»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"خضار", target:5, fmt:"المزاد", aucKind:"list",
-    list:["طماطم","خيار","جزر","بطاطس","بصل","ثوم","فلفل","باذنجان","كوسة","ملوخية","سبانخ","خس","جرجير","بقدونس","كرفس","بامية","قلقاس","فاصوليا","بسلة","قرنبيط"] },
+    list:["طماطم","خيار","جزر","بطاطس","بصل","ثوم","فلفل","باذنجان","كوسة","ملوخية","سبانخ","خس","جرجير","بقدونس","كرفس","بامية","قلقاس","فاصوليا","بسلة","قرنبيط","قرع","بطاطا","كرنب","بروكلي","لفت","بنجر","فجل","كرات","شبت","نعناع"] },
   { type:"auction", q:"المزاد: سمّي 5 من «حلويات مصرية»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"حلويات مصرية", target:5, fmt:"المزاد", aucKind:"list",
-    list:["كنافة","بسبوسة","أم علي","قطايف","بلح الشام","زلابية","مهلبية","رز بلبن","مشبك","عاشوراء","كحك","بسكوت","غريبة","بيتي فور","قراقيش","فطير مشلتت","سد الحنك","لقيمات","كنافة بالقشطة","بسبوسة بالقشطة"] },
+    list:["كنافة","بسبوسة","أم علي","قطايف","بلح الشام","زلابية","مهلبية","رز بلبن","مشبك","عاشوراء","كحك","بسكوت","غريبة","بيتي فور","قراقيش","فطير مشلتت","سد الحنك","لقيمات","كنافة بالقشطة","بسبوسة بالقشطة","بقلاوة","جاتوه","تورتة","إكلير","دوناتس","حلاوة طحينية","فولية","سمسمية","حمصية","ملبن","جوزية","لديدة"] },
   { type:"auction", q:"المزاد: سمّي 5 من «أفلام مصرية»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"أفلام مصرية", target:5, fmt:"المزاد", aucKind:"list",
-    list:["النمر الأسود","عسل أسود","صعيدي في الجامعة الأمريكية","الإرهاب والكباب","الفيل الأزرق","سلام يا صاحبي","الليمبي","كده رضا","واحد من الناس","الأرض","باب الحديد","إحنا بتوع الأتوبيس","الكيت كات","الحريف","العار","سواق الأتوبيس","الإرهابي","طيور الظلام","الباشا تلميذ","عسكر في المعسكر"] },
+    list:["النمر الأسود","عسل أسود","صعيدي في الجامعة الأمريكية","الإرهاب والكباب","الفيل الأزرق","سلام يا صاحبي","الليمبي","كده رضا","واحد من الناس","الأرض","باب الحديد","إحنا بتوع الأتوبيس","الكيت كات","الحريف","العار","سواق الأتوبيس","الإرهابي","طيور الظلام","الباشا تلميذ","عسكر في المعسكر","الناظر","فول الصين العظيم","السفارة في العمارة","عمارة يعقوبيان","حين ميسرة","إبراهيم الأبيض","الديلر","زكي شان","أبو علي","ظرف طارق","كباريه","678","تراب الماس","ولاد رزق","كيرة والجن","بيت الروبي"] },
   { type:"auction", q:"المزاد: سمّي 5 من «مسلسلات مصرية»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"مسلسلات مصرية", target:5, fmt:"المزاد", aucKind:"list",
-    list:["لن أعيش في جلباب أبي","رأفت الهجان","ليالي الحلمية","يوميات ونيس","الضوء الشارد","المال والبنون","ذئاب الجبل","أرابيسك","حديث الصباح والمساء","عائلة الحاج متولي","ريا وسكينة","الوتد","البخيل وأنا","بوابة الحلواني","الشهد والدموع","سوق العصر","عباس الأبيض","العندليب","جراند أوتيل","الاختيار"] },
+    list:["لن أعيش في جلباب أبي","رأفت الهجان","ليالي الحلمية","يوميات ونيس","الضوء الشارد","المال والبنون","ذئاب الجبل","أرابيسك","حديث الصباح والمساء","عائلة الحاج متولي","ريا وسكينة","الوتد","البخيل وأنا","بوابة الحلواني","الشهد والدموع","سوق العصر","عباس الأبيض","العندليب","جراند أوتيل","الاختيار","الكبير أوي","البرنس","جعفر العمدة","الحشاشين","تحت الوصاية","لعبة نيوتن","المداح","خلي بالك من زيزي","عايزة أتجوز","راجل وست ستات","العائلة","السيرة الهلالية","عفاريت السيالة","نيللي وشريهان","ملوك الجدعنة","هجمة مرتدة"] },
   { type:"auction", q:"المزاد: سمّي 5 من «مطربين مصريين»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"مطربين مصريين", target:5, fmt:"المزاد", aucKind:"list",
-    list:["أم كلثوم","عبد الحليم حافظ","عمرو دياب","محمد منير","شيرين عبد الوهاب","أنغام","تامر حسني","محمد حماقي","هاني شاكر","محمد فؤاد","مدحت صالح","آمال ماهر","شادية","وردة","سعاد حسني","منى عبد الغني","فايزة أحمد","نجاة الصغيرة","علي الحجار","محمد الحلو"] },
+    list:["أم كلثوم","عبد الحليم حافظ","عمرو دياب","محمد منير","شيرين عبد الوهاب","أنغام","تامر حسني","محمد حماقي","هاني شاكر","محمد فؤاد","مدحت صالح","آمال ماهر","شادية","وردة","سعاد حسني","منى عبد الغني","فايزة أحمد","نجاة الصغيرة","علي الحجار","محمد الحلو","محمد عبد الوهاب","فريد الأطرش","أحمد عدوية","حسن الأسمر","محمد رشدي","سيد درويش","بهاء سلطان","رامي صبري","أحمد سعد","تامر عاشور","حمزة نمرة","مصطفى قمر","هشام عباس","إيهاب توفيق"] },
   { type:"auction", q:"المزاد: سمّي 5 من «معالم مصر»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"معالم مصر", target:5, fmt:"المزاد", aucKind:"list",
-    list:["أهرامات الجيزة","أبو الهول","هرم سقارة","معبد الكرنك","معبد الأقصر","وادي الملوك","معبد أبو سمبل","السد العالي","معبد فيلة","معبد إدفو","معبد دندرة","معبد أبيدوس","قلعة صلاح الدين","الجامع الأزهر","مسجد محمد علي","المتحف المصري","خان الخليلي","برج القاهرة","قصر عابدين","قلعة قايتباي"] },
+    list:["أهرامات الجيزة","أبو الهول","هرم سقارة","معبد الكرنك","معبد الأقصر","وادي الملوك","معبد أبو سمبل","السد العالي","معبد فيلة","معبد إدفو","معبد دندرة","معبد أبيدوس","قلعة صلاح الدين","الجامع الأزهر","مسجد محمد علي","المتحف المصري","خان الخليلي","برج القاهرة","قصر عابدين","قلعة قايتباي","المتحف المصري الكبير","قصر المنتزه","مسجد أحمد بن طولون","باب زويلة","دير سانت كاترين","جبل موسى","محمية رأس محمد","معبد كوم أمبو","معبد حتشبسوت","تمثالا ممنون","مقبرة توت عنخ آمون","قصر المنيل"] },
   { type:"auction", q:"المزاد: سمّي 5 من «أسماء أولاد»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"أسماء أولاد", target:5, fmt:"المزاد", aucKind:"list",
-    list:["أحمد","محمد","محمود","مصطفى","علي","عمر","خالد","حسن","إبراهيم","يوسف","كريم","طارق","شريف","وليد","هشام","عمرو","سامي","تامر","إسلام","بلال"] },
+    list:["أحمد","محمد","محمود","مصطفى","علي","عمر","خالد","حسن","إبراهيم","يوسف","كريم","طارق","شريف","وليد","هشام","عمرو","سامي","تامر","إسلام","بلال","ياسين","حمزة","زياد","آدم","مالك","سيف","عادل","جمال","نبيل","فادي","وائل","باسم","حسام","سليم","رامي","فارس"] },
   { type:"auction", q:"المزاد: سمّي 5 من «أسماء بنات»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"أسماء بنات", target:5, fmt:"المزاد", aucKind:"list",
-    list:["فاطمة","مريم","نور","سارة","منى","هدى","إيمان","أسماء","رنا","دينا","سلمى","هبة","شيماء","آية","بسمة","ندى","آلاء","مروة","ياسمين","رشا"] },
+    list:["فاطمة","مريم","نور","سارة","منى","هدى","إيمان","أسماء","رنا","دينا","سلمى","هبة","شيماء","آية","بسمة","ندى","آلاء","مروة","ياسمين","رشا","أميرة","ريم","لينا","جنة","حبيبة","ملك","فريدة","جنى","تالا","ليلى","روضة","شهد","روان","أروى","إسراء","حنان"] },
   { type:"auction", q:"المزاد: سمّي 5 من «مشروبات مصرية»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"مشروبات مصرية", target:5, fmt:"المزاد", aucKind:"list",
-    list:["شاي","قهوة تركي","سحلب","كركديه","ينسون","قرفة","زنجبيل","عصير قصب","عصير مانجو","عصير جوافة","عرقسوس","تمر هندي","خروب","دوم","سوبيا","شاي بالنعناع"] },
+    list:["شاي","قهوة تركي","سحلب","كركديه","ينسون","قرفة","زنجبيل","عصير قصب","عصير مانجو","عصير جوافة","عرقسوس","تمر هندي","خروب","دوم","سوبيا","شاي بالنعناع","عصير برتقال","عصير ليمون","عصير فراولة","شاي بلبن","حلبة","مغات","نسكافيه","كابتشينو","موكا","لبن رايب"] },
   { type:"auction", q:"المزاد: سمّي 5 من «نجوم كرة مصرية»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"نجوم كرة مصرية", target:5, fmt:"المزاد", aucKind:"list",
-    list:["محمد صلاح","محمد أبو تريكة","أحمد حسن","حسام حسن","إبراهيم حسن","عصام الحضري","أحمد حسام ميدو","محمد زيدان","عمرو زكي","أحمد فتحي","محمد النني","محمود تريزيغيه","أحمد حجازي","رمضان صبحي","مصطفى محمد","إمام عاشور","محمد الشناوي","حسين الشحات","طاهر محمد طاهر","أحمد سيد زيزو"] },
+    list:["محمد صلاح","محمد أبو تريكة","أحمد حسن","حسام حسن","إبراهيم حسن","عصام الحضري","أحمد حسام ميدو","محمد زيدان","عمرو زكي","أحمد فتحي","محمد النني","محمود تريزيغيه","أحمد حجازي","رمضان صبحي","مصطفى محمد","إمام عاشور","محمد الشناوي","حسين الشحات","طاهر محمد طاهر","أحمد سيد زيزو","محمود الخطيب","حسن شحاتة","طاهر أبو زيد","جمال عبد الحميد","هاني رمزي","وائل جمعة","سيد معوض","محمد بركات","عماد متعب","عبد الله السعيد","محمود كهربا","طارق حامد","عمر مرموش","محمد مجدي أفشة"] },
   { type:"auction", q:"المزاد: سمّي 5 من «أندية مصرية»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"أندية مصرية", target:5, fmt:"المزاد", aucKind:"list",
-    list:["الأهلي","الزمالك","الإسماعيلي","المصري","الاتحاد السكندري","إنبي","بيراميدز","سموحة","المقاولون العرب","طلائع الجيش","غزل المحلة","أسوان","سيراميكا كليوباترا","فاركو","البنك الأهلي","فيوتشر","الجونة","وادي دجلة","بتروجت","حرس الحدود"] },
+    list:["الأهلي","الزمالك","الإسماعيلي","المصري","الاتحاد السكندري","إنبي","بيراميدز","سموحة","المقاولون العرب","طلائع الجيش","غزل المحلة","أسوان","سيراميكا كليوباترا","فاركو","البنك الأهلي","فيوتشر","الجونة","وادي دجلة","بتروجت","حرس الحدود","مودرن سبورت","زد","المنصورة","طنطا","بلدية المحلة","الترسانة","السكة الحديد","الأوليمبي","القناة","الداخلية","النجوم","نادي مصر"] },
   { type:"auction", q:"المزاد: سمّي 5 من «أكلات رمضان»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"أكلات رمضان", target:5, fmt:"المزاد", aucKind:"list",
-    list:["كنافة","قطايف","خشاف","عرقسوس","تمر هندي","فول مدمس","شوربة عدس","محشي","ملوخية","بط محشي","فراخ محمرة","سمبوسة","بلح الشام","زلابية","مهلبية","قمر الدين"] },
+    list:["كنافة","قطايف","خشاف","عرقسوس","تمر هندي","فول مدمس","شوربة عدس","محشي","ملوخية","بط محشي","فراخ محمرة","سمبوسة","بلح الشام","زلابية","مهلبية","قمر الدين","ياميش","قراصيا","تين مجفف","مشمشية","عجة","كبدة إسكندراني","سمك مقلي","رز بالشعيرية","طاجن ورق عنب","حلاوة الجبن"] },
   { type:"auction", q:"المزاد: سمّي 5 من «أكلات العيد»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"أكلات العيد", target:5, fmt:"المزاد", aucKind:"list",
-    list:["كحك","بسكوت","غريبة","بيتي فور","قراقيش","معمول","سابليه","كحك بالعجوة","كحك بالملبن","بسكوت بالبرتقال","غريبة بالفستق","كحك بالسمن البلدي"] },
+    list:["كحك","بسكوت","غريبة","بيتي فور","قراقيش","معمول","سابليه","كحك بالعجوة","كحك بالملبن","بسكوت بالبرتقال","غريبة بالفستق","كحك بالسمن البلدي","كحك بالعجمية","كحك بالمكسرات","بسكوت بالنشادر","بسكوت بجوز الهند","غريبة بالسمسم","بيتي فور بالشوكولاتة","معمول بالتمر","معمول بالفستق","قراقيش بالعجوة","سابليه بالمربى"] },
   { type:"auction", q:"المزاد: سمّي 5 من «أكلات شعبية مصرية»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"أكلات شعبية مصرية", target:5, fmt:"المزاد", aucKind:"list",
-    list:["كشري","فول","طعمية","ملوخية","محشي","فتة","كبدة","سجق","حواوشي","بامية","مسقعة","ممبار","حمام محشي","شوربة عدس","جبنة قريش","عيش بلدي"] },
+    list:["كشري","فول","طعمية","ملوخية","محشي","فتة","كبدة","سجق","حواوشي","بامية","مسقعة","ممبار","حمام محشي","شوربة عدس","جبنة قريش","عيش بلدي","عيش شامي","فول بالطماطم","بيض بالبسطرمة","جبنة قديمة","مش","طرشي","مخلل","ليمون معصفر","بطاطس بالطماطم","رز باللبن","سحلب باللبن","فطير بالجبنة"] },
   { type:"auction", q:"المزاد: سمّي 5 من «أماكن في القاهرة»", sub:"زايدوا على العدد… واللي يكسب المزاد بيكتب الأسماء بنفسه واللعبة بتتشيّك عليها!", topic:"أماكن في القاهرة", target:5, fmt:"المزاد", aucKind:"list",
-    list:["خان الخليلي","برج القاهرة","قصر عابدين","قلعة صلاح الدين","الجامع الأزهر","مسجد محمد علي","المتحف المصري","حديقة الأزهر","حديقة الحيوان","القاهرة الفاطمية","شارع المعز","وكالة الغوري","قصر البارون","حديقة الأسماك","المتحف القبطي","الكنيسة المعلقة"] }
+    list:["خان الخليلي","برج القاهرة","قصر عابدين","قلعة صلاح الدين","الجامع الأزهر","مسجد محمد علي","المتحف المصري","حديقة الأزهر","حديقة الحيوان","القاهرة الفاطمية","شارع المعز","وكالة الغوري","قصر البارون","حديقة الأسماك","المتحف القبطي","الكنيسة المعلقة","مسجد السلطان حسن","مسجد الرفاعي","مسجد الحسين","مسجد السيدة زينب","مسجد عمرو بن العاص","قصر عائشة فهمي","قصر السكاكيني","متحف جاير أندرسون","بيت السحيمي","سبيل محمد علي","حديقة الأورمان","المتحف المصري الكبير"] }
 ];
 GEN_AUCTION.forEach(function(q, i){ q._pid = "genauc:" + i; if (!q.fam) q.fam = "t:" + q.topic; });
 
@@ -7393,8 +7433,12 @@ function letterWordOk(letter, word){
   var first = normName(w).split(" ").filter(Boolean)[0] || "";
   first = stripAl(first);
   if (first.length < 2) return false;
-  if (normName(w).replace(/ /g, "").length < 3) return false;
-  return first.charAt(0) === normName(letter);
+  if (normName(w).replace(/ /g, "").length < 2) return false;
+  var L = normName(letter);
+  if (first.charAt(0) === L) return true;
+  /* "و" العطف: "ومدرسة" = "مدرسة" (ما عدا حرف الواو نفسه) */
+  if (L !== "و" && first.charAt(0) === "و" && first.slice(1).charAt(0) === L) return true;
+  return false;
 }
 /* تحقق موحّد للمزاد: أسئلة الحروف بتتقاس بالقاعدة، وأسئلة القوايم بالقايمة */
 /* مدة تحدي المزاد حسب أقصى عدد إجابات في السؤال: لحد 5 -> 30 ث، 6-10 -> 45 ث، 11+ -> 60 ث */
