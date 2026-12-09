@@ -261,6 +261,10 @@
 </style>
 
 <style>
+/* ---- floating toolbar top-left (2026-12-09): sound/music/big-text/help, always visible ---- */
+#bpFloatBar{position:fixed;top:10px;left:10px;z-index:9999;display:flex;gap:6px;padding:5px;border:1px solid rgba(212,175,55,.55);border-radius:999px;background:rgba(8,8,12,.78);box-shadow:0 4px 16px rgba(0,0,0,.5);}
+#bpFloatBar .floatbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(212,175,55,.6);background:rgba(255,255,255,.06);color:#f5d76e;font-size:18px;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+#bpFloatBar .floatbtn.sel{background:linear-gradient(135deg,#f7dc7d,#d4af37 55%,#b8912a);color:#191104;border-color:#f5d76e;}
 /* ---- gold selection (Batch F): a selected item is unmistakably gold ---- */
 .pill.sel:not(.diff-hard):not(.diff-legend), .cat.sel, .ghostbtn.sel, #blinkBlitzBtn.sel{
   background:linear-gradient(135deg,#f7dc7d,#d4af37 55%,#b8912a) !important;
@@ -326,6 +330,7 @@ input[type="text"]{padding:9px 12px}
 </style>
 </head>
 <body>
+<div id="bpFloatBar" role="toolbar" aria-label="أدوات سريعة"><button type="button" class="floatbtn sel" id="blinkMuteBtn" title="الصوت: شغال">🔊</button><button type="button" class="floatbtn" id="bkMusicBtn" title="الموسيقى: مقفولة">🎵</button><button type="button" class="floatbtn" id="bkBigTextBtn" title="نص كبير: مقفول">🔍</button><button type="button" class="floatbtn" id="blinkHelpBtn" title="إزاي تلعب؟">❓</button></div>
 <div class="blink-particles" id="blinkParticles" aria-hidden="true"></div>
 <div class="wrap">
 
@@ -395,7 +400,7 @@ input[type="text"]{padding:9px 12px}
           <label class="f" for="name1">اللاعب الأول</label>
           <input type="text" id="name1" placeholder="اسم اللاعب الأول" maxlength="20" />
         </div>
-        <div id="name2wrap">
+        <div id="name2wrap" style="display:none">
           <label class="f" for="name2">اللاعب التاني</label>
           <input type="text" id="name2" placeholder="اسم اللاعب التاني" maxlength="20" />
           <select id="p2ProfileSel" class="bp-field" style="margin-top:6px"><option value="">👤 ضيف — اكتب اسم</option></select>
@@ -404,8 +409,8 @@ input[type="text"]{padding:9px 12px}
       <div class="bp-row" style="margin-top:6px"><button type="button" class="ghostbtn" id="blinkClearNamesBtn">🗑 مسح الأسماء المحفوظة</button></div>
       <label class="f">طريقة اللعب</label>
       <div class="rowbtns" id="modeRow">
-        <button type="button" class="pill sel" data-mode="duo">👫 لاعبين — بالتناوب</button>
-        <button type="button" class="pill" data-mode="online">🌐 أونلاين — غرفة لايف ٢-١٠ لاعبين</button>
+        <button type="button" class="pill sel" data-mode="online">🌐 أونلاين — غرفة لايف ٢-١٠ لاعبين</button>
+        <button type="button" class="pill" data-mode="duo">👫 لاعبين — بالتناوب</button>
         <button type="button" class="pill" data-mode="solo">🙋 لاعب واحد</button>
       </div>
       <div id="partyPanel" class="hidden">
@@ -444,9 +449,9 @@ input[type="text"]{padding:9px 12px}
           </div>
         </div>
       </div>
-      <p class="note" id="modeNote">في وضع اللاعبين: الأسئلة بتتناوب بينكم، وكل سؤال موجّه لواحد معيّن — يجاوب عن نفسه أو عن شريكه، والتاني بيأكّد الإجابة صح ولا غلط، والنقطة للي جاوب لوحده.</p>
+      <p class="note" id="modeNote">في الوضع الأونلاين: غرفة واحدة من ٢ لـ ١٠ لاعبين، كل واحد من موبايله — وكلّكم بتجاوبوا على نفس السؤال في نفس الوقت، واللي يجاوب صح ياخد النقطة. المضيف يعمل الغرفة ويبعت لينك الدعوة، والباقي يدخلوا من اللينك على طول. ولو فعّلت «باسورد تشالنج» تحت، الغرفة تبقى فرق ٢ ضد ٢.</p>
 
-      <div id="onlinePanel" class="hidden">
+      <div id="onlinePanel">
         <label class="f">نوع الماتش اللايف</label>
         <div class="rowbtns">
           <button type="button" class="pill" id="pwOnlineBtn">🔑 باسورد تشالنج — فرق ٢ ضد ٢ (٤ لاعبين بالظبط)</button>
@@ -505,7 +510,7 @@ input[type="text"]{padding:9px 12px}
       <div id="blinkAchievements"></div>
       <h3 style="margin:14px 0 6px">🕘 آخر المباريات</h3>
       <div id="blinkRecent"></div>
-      <div class="bp-row" style="margin-top:12px"><button type="button" class="ghostbtn" id="blinkMuteBtn">🔊 الصوت: شغال — دوس لكتمه</button><button type="button" class="ghostbtn" id="bkBigTextBtn">🔍 نص كبير: مقفول</button><button type="button" class="ghostbtn" id="bkMusicBtn">🎵 موسيقى: مقفولة</button><button type="button" class="ghostbtn" id="blinkHelpBtn">❓ إزاي تلعب؟</button><button type="button" class="ghostbtn hidden" id="blinkResumeBtn">▶ كمّل الماتش اللي فات</button></div>
+      <div class="bp-row" style="margin-top:12px"><button type="button" class="ghostbtn hidden" id="blinkResumeBtn">▶ كمّل الماتش اللي فات</button></div>
       <div id="blinkHelpPanel" class="hidden" style="margin-top:10px;padding:10px;border:1px solid rgba(212,175,55,.35);border-radius:12px;line-height:1.9">
         <b>❓ إزاي تلعب؟</b><br/>
         👫 <b>لاعبين — بالتناوب:</b> العبوا على موبايل واحد، كل سؤال لواحد فيكم.<br/>
@@ -596,7 +601,7 @@ input[type="text"]{padding:9px 12px}
         <button type="button" class="pill" data-rounds="15">15 جولة</button>
       </div>
 
-      <button type="button" class="bigbtn" id="startBtn">▶ ابدأ اللعب</button>
+      <button type="button" class="bigbtn" id="startBtn">▶ ابدأ الماتش اللايف (المضيف بس)</button>
       <button type="button" class="ghostbtn" id="blinkBlitzBtn" style="margin-top:10px">⚡ تحدي سريع — 60 ثانية</button>
       <div id="blinkBotRow" style="margin-top:10px">
         <label class="f" style="margin-top:2px">🤖 العب ضد الكمبيوتر — اختار مستوى البوت</label>
@@ -3907,7 +3912,8 @@ function injectShoe(deck){
   return out;
 }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<!-- async: MQTT loads in the background so a slow/blocked CDN can never freeze the whole game (mode buttons, sections, start) -->
+<script async src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 "use strict";
 /* ================= GAME v4 — بريميوم + أصعب + غرفة ٢-١٠ لاعبين ================= */
@@ -3921,7 +3927,7 @@ var DIFFS = {
   hard:   { label:"صعب 🔥", mcq:20, match:25 },
   legend: { label:"أسطوري 💀", mcq:14, match:18 }
 };
-var ui = { sec:"football", cat:"fb_info", rounds:10, mode:"duo", diff:"hard", maxPlayers:5, pwOnline:false, shootout:false, partyCount:4, duoCount:2 };
+var ui = { sec:"football", cat:"fb_info", rounds:10, mode:"online", diff:"hard", maxPlayers:5, pwOnline:false, shootout:false, partyCount:4, duoCount:2 };
 var PARTY_MODES = { imposter:1, fibbage:1, quiplash:1 };
 var PARTY_NOTES = {
   imposter:"🕵️ <b>المحتال:</b> كل اللاعبين هيعرفوا كلمة سرية واحدة إلا واحد — المحتال — مش هيعرفها. كل واحد يقول كلمة واحدة مرتبطة بالكلمة السرية، وبعدين الكل يصوّت مين المحتال. لو اتمسك، عنده فرصة يخمّن الكلمة السرية ويسرق الفوز! الكلمات من تصنيف بيتبدل كل جولة: كورة أو أفلام أو أكل. بيتلعب على موبايل واحد بيتنقل بين اللاعبين (٤ أو ٥ لاعبين).",
@@ -4358,7 +4364,19 @@ function drawLobby(){
   box.innerHTML = html;
 }
 function netStartClient(){
-  if (typeof mqtt === "undefined"){ netStatus("❌ مكتبة الاتصال محمّلتش — اتأكدوا إن النت شغال وحدّثوا الصفحة وبعدين جربوا تاني.", false); return; }
+  if (typeof mqtt === "undefined"){
+    /* FIX 2026-12-09: MQTT now loads async, so it may not be here yet on a slow connection.
+       Wait for it (30s max) instead of failing at once. */
+    NET._mqttWait = (NET._mqttWait || 0) + 1;
+    if (NET._mqttWait <= 60){
+      netStatus("⏳ جاري تحميل مكتبة الاتصال…", false);
+      setTimeout(netStartClient, 500);
+      return;
+    }
+    NET._mqttWait = 0;
+    netStatus("❌ مكتبة الاتصال محمّلتش — اتأكدوا إن النت شغال وحدّثوا الصفحة وبعدين جربوا تاني.", false); return;
+  }
+  NET._mqttWait = 0;
   var url = NET.brokers[NET.bIdx % NET.brokers.length];
   var client;
   try { client = mqtt.connect(url, { clientId:"blink-" + NET.id + "-" + Date.now(), clean:true, connectTimeout:9000, reconnectPeriod:2500 }); }
@@ -6776,7 +6794,7 @@ function bpRenderHome(){
   if (rc) rc.innerHTML = s.history.length ? s.history.slice(0,5).map(function(h){
     return '<div class="bp-row" style="justify-content:space-between;padding:5px 2px;border-bottom:1px solid rgba(212,175,55,.12)"><span>' + bpSecName(h.sec) + " · " + (window.esc ? esc(h.winner) : h.winner) + '</span><span>' + h.scores.join(" - ") + " · " + h.date + "</span></div>";
   }).join("") : '<p class="note">مفيش ماتشات سابقة لسه.</p>';
-  var mb = document.getElementById("blinkMuteBtn"); if (mb) mb.textContent = BP_MUTED ? "🔇 الصوت: مقفول — دوس لتشغيله" : "🔊 الصوت: شغال — دوس لكتمه";
+  var mb = document.getElementById("blinkMuteBtn"); if (mb){ mb.textContent = BP_MUTED ? "🔇" : "🔊"; mb.classList.toggle("sel", !BP_MUTED); mb.title = BP_MUTED ? "الصوت: مقفول — دوس لتشغيله" : "الصوت: شغال — دوس لكتمه"; }
 }
 /* ---- share / rematch / after-end panel ---- */
 function bpShareText(snap){
@@ -8739,7 +8757,7 @@ var BK_BIGTEXT_KEY = "blink_bigtext_v1";
 function bkBigTextApply(){
   var on = false; try { on = bpStore(BK_BIGTEXT_KEY) === true; } catch(e){}
   document.body.classList.toggle("bk-bigtext", on);
-  var b = document.getElementById("bkBigTextBtn"); if (b) b.textContent = on ? "🔍 نص كبير: شغال" : "🔍 نص كبير: مقفول";
+  var b = document.getElementById("bkBigTextBtn"); if (b){ b.textContent = "🔍"; b.classList.toggle("sel", on); b.title = on ? "نص كبير: شغال" : "نص كبير: مقفول"; }
 }
 function bkInitBigText(){
   var b = document.getElementById("bkBigTextBtn"); if (!b) return;
@@ -8783,7 +8801,8 @@ function bkMusicTick(){
 }
 function bkMusicLabel(){
   var b = document.getElementById("bkMusicBtn"); if (!b) return;
-  b.textContent = BK_MUSIC.on ? "🎵 موسيقى: شغالة" : "🎵 موسيقى: مقفولة";
+  b.textContent = "🎵"; b.classList.toggle("sel", BK_MUSIC.on);
+  b.title = BK_MUSIC.on ? "موسيقى: شغالة" : "موسيقى: مقفولة";
 }
 function bkMusicStart(){
   try {
@@ -8883,7 +8902,7 @@ bkInitMusic();
     document.querySelectorAll("#blinkBotDiffRow .pill").forEach(function(b){ b.addEventListener("click", function(){ document.querySelectorAll("#blinkBotDiffRow .pill").forEach(function(x){ x.classList.remove("sel"); }); b.classList.add("sel"); BP_BOT.diff = b.getAttribute("data-botdiff") || "medium"; }); });
     try { bpChallengeParse(); } catch(e){}
     document.querySelectorAll("#artModesRow .pill").forEach(function(b){ b.addEventListener("click", function(){ var m = b.getAttribute("data-artmode"); BP_ART_MODE = (BP_ART_MODE === m) ? null : m; bpSyncSubCats(); }); });
-    var hb = document.getElementById("blinkHelpBtn"); if (hb) hb.addEventListener("click", function(){ var hp = document.getElementById("blinkHelpPanel"); if (hp) hp.classList.toggle("hidden"); });
+    var hb = document.getElementById("blinkHelpBtn"); if (hb) hb.addEventListener("click", function(){ var hp = document.getElementById("blinkHelpPanel"); if (hp){ hp.classList.toggle("hidden"); if (!hp.classList.contains("hidden")){ try { hp.scrollIntoView({behavior:"smooth", block:"nearest"}); } catch(e){} } } });
     var rbb = document.getElementById("blinkResumeBtn"); if (rbb) rbb.addEventListener("click", bpResumeGame);
     document.querySelectorAll(".bp-pick").forEach(function(pk){
       pk.addEventListener("click", function(e){
@@ -8911,6 +8930,9 @@ bkInitMusic();
     }
     try { bpSyncSubCats(); } catch(e){}
     bpRenderHome();
+    /* FIX 2026-12-09: online is the first/default mode — normalize panels, note,
+       start button and gold selection on load (was duo before). */
+    try { var _op = document.querySelector('#modeRow [data-mode="online"]'); if (_op) bpSelectMode("online", _op); } catch(e){}
   } catch(e){}
 })();
 
