@@ -270,6 +270,22 @@
 #blinkHelpPanel.hidden{display:none;}
 #blinkHelpPanel .helpbox{position:relative;max-width:560px;width:92vw;max-height:80vh;overflow-y:auto;padding:18px;border:1px solid rgba(212,175,55,.55);border-radius:14px;background:#14100a;color:#f5e9c8;line-height:1.9;box-shadow:0 10px 40px rgba(0,0,0,.7);}
 #blinkHelpPanel .helpclose{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(212,175,55,.6);background:rgba(255,255,255,.06);color:#f5d76e;font-size:16px;line-height:1;cursor:pointer;}
+/* ---- compact pickers (2026-12-09): one button + popup instead of long pill rows ---- */
+.pill{padding:6px 11px !important;font-size:.86rem !important;min-height:36px !important}
+.cat{padding:6px 11px !important;font-size:.86rem !important;min-height:36px !important}
+.rowbtns{gap:5px !important}.cats{gap:5px !important}
+.bpPickBtn{display:flex;width:100%;text-align:right;justify-content:space-between;align-items:center}
+#bpPickPanel{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72);}
+#bpPickPanel.hidden{display:none;}
+#bpPickPanel .helpbox{position:relative;max-width:560px;width:92vw;max-height:80vh;overflow-y:auto;padding:18px;border:1px solid rgba(212,175,55,.55);border-radius:14px;background:#14100a;color:#f5e9c8;line-height:1.9;box-shadow:0 10px 40px rgba(0,0,0,.7);}
+#bpPickPanel .helpclose{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(212,175,55,.6);background:rgba(255,255,255,.06);color:#f5d76e;font-size:16px;line-height:1;cursor:pointer;}
+.bpPickOpt{display:block;width:100%;text-align:right;cursor:pointer;border:2px solid #2c2c38;background:#17171f;color:#f5e9c8;border-radius:12px;padding:9px 12px;font:inherit;font-weight:700;font-size:.92rem}
+.bpPickOpt.sel{border-color:#f5d76e;background:linear-gradient(135deg,#f7dc7d,#d4af37 55%,#b8912a);color:#191104}
+#bjCustomPanel{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72);}
+#bjCustomPanel.hidden{display:none;}
+#bjCustomPanel .helpbox{position:relative;max-width:560px;width:92vw;max-height:80vh;overflow-y:auto;padding:18px;border:1px solid rgba(212,175,55,.55);border-radius:14px;background:#14100a;color:#f5e9c8;line-height:1.9;box-shadow:0 10px 40px rgba(0,0,0,.7);}
+#bjCustomPanel .helpclose{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(212,175,55,.6);background:rgba(255,255,255,.06);color:#f5d76e;font-size:16px;line-height:1;cursor:pointer;}
+
 /* ---- gold selection (Batch F): a selected item is unmistakably gold ---- */
 .pill.sel:not(.diff-hard):not(.diff-legend), .cat.sel, .ghostbtn.sel, #blinkBlitzBtn.sel{
   background:linear-gradient(135deg,#f7dc7d,#d4af37 55%,#b8912a) !important;
@@ -335,7 +351,7 @@ input[type="text"]{padding:9px 12px}
 </style>
 </head>
 <body>
-<div id="bpFloatBar" role="toolbar" aria-label="أدوات سريعة"><button type="button" class="floatbtn sel" id="blinkMuteBtn" title="الصوت: شغال">🔊</button><button type="button" class="floatbtn" id="bkMusicBtn" title="الموسيقى: مقفولة">🎵</button><button type="button" class="floatbtn" id="bkBigTextBtn" title="نص كبير: مقفول">🔍</button><button type="button" class="floatbtn" id="blinkHelpBtn" title="إزاي تلعب؟">❓</button></div>
+<div id="bpFloatBar" role="toolbar" aria-label="أدوات سريعة"><button type="button" class="floatbtn sel" id="blinkMuteBtn" title="الصوت: شغال">🔊</button><button type="button" class="floatbtn" id="bkMusicBtn" title="الموسيقى: مقفولة">🎵</button><button type="button" class="floatbtn" id="bkBigTextBtn" title="نص كبير: مقفول">🔍</button><button type="button" class="floatbtn" id="blinkHelpBtn" title="إزاي تلعب؟">❓</button><button type="button" class="floatbtn" id="bjCustomOpenBtn" title="أضيفي سؤال">➕</button></div>
 <div id="blinkHelpPanel" class="hidden" role="dialog" aria-modal="true" aria-label="إزاي تلعب؟">
         <div class="helpbox">
         <button type="button" class="helpclose" id="blinkHelpCloseBtn" aria-label="إغلاق الشرح">✕</button>
@@ -353,6 +369,20 @@ input[type="text"]{padding:9px 12px}
               </div>
       </div>
 
+
+<div id="bpPickPanel" class="hidden" role="dialog" aria-modal="true" aria-label="اختيار">
+  <div class="helpbox">
+    <button type="button" class="helpclose" id="bpPickCloseBtn" aria-label="إغلاق">✕</button>
+    <b id="bpPickTitle">اختيار</b>
+    <div id="bpPickList" style="margin-top:10px;display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</div>
+<div id="bjCustomPanel" class="hidden" role="dialog" aria-modal="true" aria-label="أسئلة من إنشائك">
+  <div class="helpbox">
+    <button type="button" class="helpclose" id="bjCustomCloseBtn" aria-label="إغلاق">✕</button>
+    <div id="bjCustomModalBody"></div>
+  </div>
+</div>
 <div class="blink-particles" id="blinkParticles" aria-hidden="true"></div>
 <div class="wrap">
 
@@ -481,15 +511,7 @@ input[type="text"]{padding:9px 12px}
         <p class="note" id="pwOnlineNote" style="display:none">🔑 وضع الفرق مفعّل: الغرفة لازم تكون ٤ لاعبين بالظبط — أول اتنين دخلوا فريق 🔵، والاتنين اللي بعدهم فريق 🔴. اللاعب السري واحد للفريقين، وكل فريق بيلمّح ويجاوب على تايمر بالتناوب، والنقطة للفريق اللي يخمّن صح.</p>
         <label class="f">عدد لاعبين الغرفة</label>
         <div class="rowbtns" id="maxRow">
-          <button type="button" class="pill" data-max="2">2 لاعبين</button>
-          <button type="button" class="pill" data-max="3">3 لاعبين</button>
-          <button type="button" class="pill" data-max="4">4 لاعبين</button>
-          <button type="button" class="pill sel" data-max="5">5 لاعبين</button>
-          <button type="button" class="pill" data-max="6">6 لاعبين</button>
-          <button type="button" class="pill" data-max="7">7 لاعبين</button>
-          <button type="button" class="pill" data-max="8">8 لاعبين</button>
-          <button type="button" class="pill" data-max="9">9 لاعبين</button>
-          <button type="button" class="pill" data-max="10">10 لاعبين</button>
+          <button type="button" class="pill bpPickBtn" id="maxPickBtn">👥 عدد لاعبين الغرفة: 5 لاعبين ▾</button>
         </div>
         <div class="onlinebox">
           <h3>🎲 الخطوة ١ — واحد فيكم يعمل غرفة (المضيف)</h3>
@@ -580,8 +602,7 @@ input[type="text"]{padding:9px 12px}
       <div id="artModesWrap" class="hidden">
         <label class="f">🎭 أوضاع إضافية في فن — اختياري</label>
         <div class="rowbtns" id="artModesRow">
-          <button type="button" class="pill" data-artmode="password">🔑 أسئلة باسورد</button>
-          <button type="button" class="pill" data-artmode="spy">🕵️ الجاسوس</button>
+          <button type="button" class="pill bpPickBtn" id="artModePickBtn">🎭 أوضاع إضافية — بدون ▾</button>
         </div>
         <p class="note" id="artModeNote"></p>
       </div>
@@ -600,16 +621,12 @@ input[type="text"]{padding:9px 12px}
 
       <label class="f">مستوى الصعوبة — الأسئلة الجديدة أصعب في كل المستويات</label>
       <div class="rowbtns" id="diffRow">
-        <button type="button" class="pill" data-diff="normal">عادي · ٣٠ ثانية</button>
-        <button type="button" class="pill diff-hard sel" data-diff="hard">صعب 🔥 · ٢٠ ثانية</button>
-        <button type="button" class="pill diff-legend" data-diff="legend">أسطوري 💀 · ١٤ ثانية</button>
+        <button type="button" class="pill bpPickBtn" id="diffPickBtn">⏱️ مستوى الصعوبة: صعب 🔥 · ٢٠ ثانية ▾</button>
       </div>
 
       <label class="f">عدد جولات الماتش</label>
       <div class="rowbtns" id="roundsRow">
-        <button type="button" class="pill" data-rounds="5">5 جولات — خفيفة</button>
-        <button type="button" class="pill sel" data-rounds="10">10 جولات</button>
-        <button type="button" class="pill" data-rounds="15">15 جولة</button>
+        <button type="button" class="pill bpPickBtn" id="roundsPickBtn">🎯 الجولات: 10 جولات ▾</button>
       </div>
 
       <button type="button" class="bigbtn" id="startBtn">▶ ابدأ الماتش اللايف (المضيف بس)</button>
@@ -617,9 +634,7 @@ input[type="text"]{padding:9px 12px}
       <div id="blinkBotRow" style="margin-top:10px">
         <label class="f" style="margin-top:2px">🤖 العب ضد الكمبيوتر — اختار مستوى البوت</label>
         <div class="rowbtns" id="blinkBotDiffRow">
-          <button type="button" class="pill" data-botdiff="easy">🙂 سهل</button>
-          <button type="button" class="pill sel" data-botdiff="medium">😊 متوسط</button>
-          <button type="button" class="pill" data-botdiff="hard">😤 صعب</button>
+          <button type="button" class="pill bpPickBtn" id="botDiffPickBtn">🤖 مستوى البوت: 😊 متوسط ▾</button>
         </div>
         <button type="button" class="ghostbtn" id="blinkBotBtn" style="margin-top:8px">🤖 العب ضد بوت بلينك</button>
       </div>
@@ -3967,10 +3982,24 @@ document.querySelectorAll("[data-count]").forEach(function(el){
   var n = k === "football" ? fbTotal() : arr.length;
   el.textContent = fmt(n) + " سؤال";
 });
-$("catRow").innerHTML = FB_CATS.map(function(c){
-  var n = c.id === "fb_mix" ? fbTotal() : POOLS[c.id].length;
-  return '<button type="button" class="cat' + (c.id===ui.cat?" sel":"") + '" data-cat="' + c.id + '">' + c.label + ' <small>(' + fmt(n) + ')</small></button>';
-}).join("");
+var _bpPickOpts = null, _bpPickCb = null;
+function bpOpenPicker(title, opts, onPick){
+  var p = document.getElementById("bpPickPanel"); if (!p) return;
+  var ti = document.getElementById("bpPickTitle"); if (ti) ti.textContent = title;
+  var list = document.getElementById("bpPickList"); if (!list) return;
+  _bpPickOpts = opts; _bpPickCb = onPick;
+  list.innerHTML = opts.map(function(o, i){ return '<button type="button" class="bpPickOpt' + (o.sel ? " sel" : "") + '" data-bppick="' + i + '">' + o.label + '</button>'; }).join("");
+  p.classList.remove("hidden");
+}
+function bpClosePicker(){ var p = document.getElementById("bpPickPanel"); if (p) p.classList.add("hidden"); _bpPickOpts = null; _bpPickCb = null; }
+function bpSyncDiffBtn(){ var b = document.getElementById("diffPickBtn"); if (!b) return; var m = { normal:"عادي · ٣٠ ثانية", hard:"صعب 🔥 · ٢٠ ثانية", legend:"أسطوري 💀 · ١٤ ثانية" }; b.textContent = "⏱️ مستوى الصعوبة: " + (m[ui.diff] || m.hard) + " ▾"; }
+function bpCatLabel(c){ var n = c.id === "fb_mix" ? fbTotal() : (POOLS[c.id] ? POOLS[c.id].length : 0); return c.label + " (" + fmt(n) + ")"; }
+function bpRenderCatBtn(){
+  var row = document.getElementById("catRow"); if (!row) return;
+  var cur = FB_CATS[0]; FB_CATS.forEach(function(c){ if (c.id === ui.cat) cur = c; });
+  row.innerHTML = '<button type="button" class="cat bpPickBtn" id="catPickBtn">🎲 نوع أسئلة الكورة: ' + bpCatLabel(cur) + ' ▾</button>';
+}
+bpRenderCatBtn();
 
 document.querySelectorAll(".sec").forEach(function(b){
   b.addEventListener("click", function(){
@@ -3990,25 +4019,24 @@ function updateHeroImg(){
     : "✦ ثقافة عامة بمستوى الأبطال ✦";
 }
 $("catRow").addEventListener("click", function(e){
-  var b = e.target.closest("[data-cat]"); if (!b) return;
-  ui.cat = b.getAttribute("data-cat");
-  $("catRow").querySelectorAll(".cat").forEach(function(x){ x.classList.toggle("sel", x === b); });
+  var b = e.target.closest("#catPickBtn"); if (!b) return;
+  bpOpenPicker("🎲 نوع أسئلة الكورة", FB_CATS.map(function(c){ return { label: bpCatLabel(c), value: c.id, sel: c.id === ui.cat }; }), function(id){ ui.cat = id; bpRenderCatBtn(); });
 });
 $("roundsRow").addEventListener("click", function(e){
-  var b = e.target.closest("[data-rounds]"); if (!b) return;
-  ui.rounds = parseInt(b.getAttribute("data-rounds"), 10);
-  $("roundsRow").querySelectorAll(".pill").forEach(function(x){ x.classList.toggle("sel", x === b); });
+  var b = e.target.closest("#roundsPickBtn"); if (!b) return;
+  var opts = ui.sec === "football" ? [5, 10, 15, 20, 30, 50] : [5, 10, 15];
+  var labels = { 5:"5 جولات — خفيفة", 10:"10 جولات", 15:"15 جولة", 20:"20 جولة", 30:"30 جولة", 50:"50 جولة — ماراثون 🏆" };
+  bpOpenPicker("🎯 عدد جولات الماتش", opts.map(function(n){ return { label: labels[n], value: n, sel: n === ui.rounds }; }), function(n){ ui.rounds = n; bpSyncRoundsRow(); });
 });
 $("diffRow").addEventListener("click", function(e){
-  var b = e.target.closest("[data-diff]"); if (!b) return;
-  ui.diff = b.getAttribute("data-diff");
-  $("diffRow").querySelectorAll(".pill").forEach(function(x){ x.classList.toggle("sel", x === b); });
+  var b = e.target.closest("#diffPickBtn"); if (!b) return;
+  var opts = [{ v:"normal", l:"عادي · ٣٠ ثانية" }, { v:"hard", l:"صعب 🔥 · ٢٠ ثانية" }, { v:"legend", l:"أسطوري 💀 · ١٤ ثانية" }];
+  bpOpenPicker("⏱️ مستوى الصعوبة", opts.map(function(o){ return { label: o.l, value: o.v, sel: o.v === ui.diff }; }), function(v){ ui.diff = v; bpSyncDiffBtn(); });
 });
 $("maxRow").addEventListener("click", function(e){
-  var b = e.target.closest("[data-max]"); if (!b) return;
-  ui.maxPlayers = parseInt(b.getAttribute("data-max"), 10);
-  $("maxRow").querySelectorAll(".pill").forEach(function(x){ x.classList.toggle("sel", x === b); });
-  if (NET.role === "host") drawLobby();
+  var b = e.target.closest("#maxPickBtn"); if (!b) return;
+  var opts = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+  bpOpenPicker("👥 عدد لاعبين الغرفة", opts.map(function(n){ return { label: n + " لاعبين", value: n, sel: n === ui.maxPlayers }; }), function(n){ ui.maxPlayers = n; var b2 = document.getElementById("maxPickBtn"); if (b2) b2.textContent = "👥 عدد لاعبين الغرفة: " + n + " لاعبين ▾"; if (NET.role === "host") drawLobby(); });
 });
 /* FIX 2026-12-09: duo mode reuses the party count row — active count is duoCount in duo,
    partyCount in party modes. */
@@ -7391,12 +7419,13 @@ function _bpSampleCycle(arr, n){
   return out;
 }
 /* عدد الجولات حسب القسم: الكورة لحد 50 جولة، باقي الأقسام 5/10/15. الافتراضي 10. */
+/* ---- compact picker popup (2026-12-09): one button + popup instead of long pill rows ---- */
 function bpSyncRoundsRow(){
   var row = $("roundsRow"); if (!row) return;
   var opts = ui.sec === "football" ? [5, 10, 15, 20, 30, 50] : [5, 10, 15];
   if (opts.indexOf(ui.rounds) < 0) ui.rounds = 10;
   var labels = { 5:"5 جولات — خفيفة", 10:"10 جولات", 15:"15 جولة", 20:"20 جولة", 30:"30 جولة", 50:"50 جولة — ماراثون 🏆" };
-  row.innerHTML = opts.map(function(n){ return '<button type="button" class="pill' + (n === ui.rounds ? " sel" : "") + '" data-rounds="' + n + '">' + labels[n] + '</button>'; }).join("");
+  row.innerHTML = '<button type="button" class="pill bpPickBtn" id="roundsPickBtn">🎯 الجولات: ' + labels[ui.rounds] + ' ▾</button>';
   try { bpSyncSubCats(); } catch(e){}
 }
 bpSyncRoundsRow();
@@ -7557,7 +7586,7 @@ window.buildBuzzerDeck = buildBuzzerDeck;
 window.startBuzzerMode = startBuzzerMode;
 window.renderBuzzer = renderBuzzer;
 window._bpSampleCycle = _bpSampleCycle;
-window.bpSyncRoundsRow = bpSyncRoundsRow;
+window.bpSyncRoundsRow = bpSyncRoundsRow; window.bpSyncSubCats = bpSyncSubCats;
 
 
 /* ================= Blink+ Batch I (2026-12-09 18:55 EET) =================
@@ -7922,22 +7951,17 @@ function bpSyncSubCats(){
   opts.forEach(function(o){ if (o.id === ui.subcat) valid = true; });
   if (!valid) ui.subcat = "mix";
   wrap.classList.remove("hidden");
-  row.innerHTML = opts.map(function(o){
-    var n = bpSubcatCount(sec, o.id);
-    return '<button type="button" class="pill' + (ui.subcat === o.id ? " sel" : "") + '" data-subcat="' + o.id + '">' + o.label + ' <small>(' + n + ')</small></button>';
-  }).join("");
-  row.querySelectorAll("[data-subcat]").forEach(function(b){
-    b.addEventListener("click", function(){
-      ui.subcat = b.getAttribute("data-subcat");
-      bpSyncSubCats();
-    });
+  var curSub = opts[0]; opts.forEach(function(o){ if (o.id === ui.subcat) curSub = o; });
+  row.innerHTML = '<button type="button" class="pill bpPickBtn" id="subCatPickBtn">' + (sec === "art" ? "🎭 نوع الفن: " : "🧠 نوع الأسئلة: ") + curSub.label + ' (' + bpSubcatCount(sec, curSub.id) + ') ▾</button>';
+  var scb = document.getElementById("subCatPickBtn");
+  if (scb) scb.addEventListener("click", function(){
+    bpOpenPicker(sec === "art" ? "🎭 نوع الفن" : "🧠 نوع الأسئلة", opts.map(function(o){ return { label: o.label + " (" + bpSubcatCount(sec, o.id) + ")", value: o.id, sel: o.id === ui.subcat }; }), function(id){ ui.subcat = id; bpSyncSubCats(); });
   });
   if (artWrap){
     if (sec === "art"){
       artWrap.classList.remove("hidden");
-      artWrap.querySelectorAll("[data-artmode]").forEach(function(b){
-        b.classList.toggle("sel", BP_ART_MODE === b.getAttribute("data-artmode"));
-      });
+      var amb = document.getElementById("artModePickBtn");
+      if (amb) amb.textContent = (BP_ART_MODE === "password" ? "🔑 أسئلة باسورد" : BP_ART_MODE === "spy" ? "🕵️ الجاسوس" : "🎭 أوضاع إضافية — بدون") + " ▾";
       var note = document.getElementById("artModeNote");
       if (note) note.textContent = BP_ART_MODE === "password" ? "🔑 أسئلة باسورد: فرق ٢ ضد ٢ — واحد يلمّح بكلمة والزميل يخمّن الاسم السري من عالم الفن." : BP_ART_MODE === "spy" ? "🕵️ الجاسوس: كل اللاعبين يعرفوا الكلمة السرية إلا واحد — الجاسوس — من عالم الفن." : "اختار وضع إضافي لو حابب، أو سيبه فاضي والعب أسئلة فن عادية.";
       var pwP = document.getElementById("pwPanel"), ppP = document.getElementById("partyPanel");
@@ -8145,9 +8169,9 @@ function bjRenderCustom(){
   }).join("") : '<p class="note">لسه مفيش أسئلة من إنشائك — اكتب أول سؤال فوق 👆</p>';
 }
 function bjInitCustomCard(){
-  var anchor = document.getElementById("blinkPlusCard"); if (!anchor || document.getElementById("bjCustomCard")) return;
+  var anchor = document.getElementById("bjCustomModalBody"); if (!anchor || document.getElementById("bjCustomCard")) return;
   var card = document.createElement("div");
-  card.className = "card"; card.id = "bjCustomCard";
+  card.id = "bjCustomCard";
   card.innerHTML = '<h2>✏️ أسئلة من إنشائك</h2>'
     + '<p class="note">اكتب سؤالك و٤ اختيارات، وهيتضاف لماتشات نفس القسم (بحد أقصى ٣ أسئلة من إنشائك في الماتش الواحد). محفوظ على موبايلك بس.</p>'
     + '<label class="f" for="bjCQ">السؤال</label><input type="text" id="bjCQ" class="bp-field" placeholder="اكتب سؤالك هنا" maxlength="200" />'
@@ -8159,7 +8183,7 @@ function bjInitCustomCard(){
     + '<label class="f" for="bjCSec">القسم</label><select id="bjCSec" class="bp-field"><option value="general">🧠 أسئلة عامة</option><option value="football">⚽ كورة</option><option value="linked">💍 مرتبطين</option><option value="art">🎭 فن</option><option value="foodtravel">🍽️ أكل وسفر</option></select>'
     + '<div class="bp-row" style="margin-top:8px"><button type="button" class="bigbtn" id="bjCAdd" style="flex:1">➕ أضيفي سؤالي</button><button type="button" class="ghostbtn" id="bjCustomToggle" style="width:auto">✏️ أسئلتي: شغالة ✅</button></div>'
     + '<div id="bjCustomList" style="margin-top:8px"></div>';
-  anchor.parentNode.insertBefore(card, anchor.nextSibling);
+  anchor.appendChild(card);
   card.addEventListener("click", function(e){
     var del = e.target && e.target.closest ? e.target.closest("[data-bjdel]") : null;
     if (del){ var cs = bjCustomGet(); cs.splice(parseInt(del.getAttribute("data-bjdel"), 10), 1); bjCustomSave(cs); bjRenderCustom(); return; }
@@ -8179,6 +8203,12 @@ function bjInitCustomCard(){
       try { bpToast("✅ سؤالك اتضاف — هيلعب في ماتشات " + bpSecName(all[all.length-1].sec)); } catch(err){}
     }
   });
+  var ob = document.getElementById("bjCustomOpenBtn");
+  if (ob && !ob._bjWired){ ob._bjWired = 1; ob.addEventListener("click", function(){ var p = document.getElementById("bjCustomPanel"); if (p) p.classList.remove("hidden"); }); }
+  var cb2 = document.getElementById("bjCustomCloseBtn");
+  if (cb2 && !cb2._bjWired){ cb2._bjWired = 1; cb2.addEventListener("click", function(){ var p = document.getElementById("bjCustomPanel"); if (p) p.classList.add("hidden"); }); }
+  var cp = document.getElementById("bjCustomPanel");
+  if (cp && !cp._bjWired){ cp._bjWired = 1; cp.addEventListener("click", function(e){ if (e.target === cp) cp.classList.add("hidden"); }); }
   bjRenderCustom();
 }
 
@@ -8221,20 +8251,14 @@ function bjInitQdiff(){
   var wrap = document.createElement("div");
   wrap.innerHTML = '<label class="f">مستوى الأسئلة — حسب نوع السؤال: سهل = معلومة مشهورة، صعب = سنة/رقم/تفصيلة (تصنيف تقريبي)</label>'
     + '<div class="rowbtns" id="bjQdiffRow">'
-    + '<button type="button" class="pill" data-bjqdiff="all">الكل</button>'
-    + '<button type="button" class="pill" data-bjqdiff="easy">🙂 سهل</button>'
-    + '<button type="button" class="pill" data-bjqdiff="medium">😊 متوسط</button>'
-    + '<button type="button" class="pill" data-bjqdiff="hard">😤 صعب</button>'
+    + '<button type="button" class="pill bpPickBtn" id="bjQdiffPickBtn">📊 مستوى الأسئلة: الكل ▾</button>'
     + '</div>';
   row.parentNode.insertBefore(wrap, row.nextSibling);
-  var apply = function(){
-    wrap.querySelectorAll("[data-bjqdiff]").forEach(function(b){ b.classList.toggle("sel", b.getAttribute("data-bjqdiff") === BJ.qdiff); });
-  };
+  var QD = { all:"الكل", easy:"🙂 سهل", medium:"😊 متوسط", hard:"😤 صعب" };
+  var apply = function(){ var b = document.getElementById("bjQdiffPickBtn"); if (b) b.textContent = "📊 مستوى الأسئلة: " + QD[BJ.qdiff] + " ▾"; };
   wrap.addEventListener("click", function(e){
-    var b = e.target && e.target.closest ? e.target.closest("[data-bjqdiff]") : null; if (!b) return;
-    BJ.qdiff = b.getAttribute("data-bjqdiff");
-    try { bpStore(BJ_QDIFF_KEY, BJ.qdiff); } catch(err){}
-    apply();
+    var b = e.target && e.target.closest ? e.target.closest("#bjQdiffPickBtn") : null; if (!b) return;
+    bpOpenPicker("📊 مستوى الأسئلة", ["all","easy","medium","hard"].map(function(v){ return { label: QD[v], value: v, sel: v === BJ.qdiff }; }), function(v){ BJ.qdiff = v; try { bpStore(BJ_QDIFF_KEY, BJ.qdiff); } catch(err){} apply(); });
   });
   apply();
 }
@@ -8910,12 +8934,15 @@ bkInitMusic();
     var cnb = document.getElementById("blinkClearNamesBtn"); if (cnb) cnb.addEventListener("click", function(){ try { localStorage.removeItem(NAMES_KEY); } catch(e){} var a1 = document.getElementById("name1"), a2 = document.getElementById("name2"); if (a1) a1.value = ""; if (a2) a2.value = ""; bpToast("🗑 اتمسحت الأسماء المحفوظة"); });
     var bb = document.getElementById("blinkBlitzBtn"); if (bb) bb.addEventListener("click", bpStartBlitz);
     var botb = document.getElementById("blinkBotBtn"); if (botb) botb.addEventListener("click", bpStartBot);
-    document.querySelectorAll("#blinkBotDiffRow .pill").forEach(function(b){ b.addEventListener("click", function(){ document.querySelectorAll("#blinkBotDiffRow .pill").forEach(function(x){ x.classList.remove("sel"); }); b.classList.add("sel"); BP_BOT.diff = b.getAttribute("data-botdiff") || "medium"; }); });
+    var bdb = document.getElementById("botDiffPickBtn"); if (bdb) bdb.addEventListener("click", function(){ var opts = [{ v:"easy", l:"🙂 سهل" }, { v:"medium", l:"😊 متوسط" }, { v:"hard", l:"😤 صعب" }]; bpOpenPicker("🤖 مستوى البوت", opts.map(function(o){ return { label: o.l, value: o.v, sel: o.v === BP_BOT.diff }; }), function(v){ BP_BOT.diff = v; var b2 = document.getElementById("botDiffPickBtn"); if (b2){ var m = { easy:"🙂 سهل", medium:"😊 متوسط", hard:"😤 صعب" }; b2.textContent = "🤖 مستوى البوت: " + m[v] + " ▾"; } }); });
     try { bpChallengeParse(); } catch(e){}
-    document.querySelectorAll("#artModesRow .pill").forEach(function(b){ b.addEventListener("click", function(){ var m = b.getAttribute("data-artmode"); BP_ART_MODE = (BP_ART_MODE === m) ? null : m; bpSyncSubCats(); }); });
+    var amb0 = document.getElementById("artModePickBtn"); if (amb0) amb0.addEventListener("click", function(){ var opts = [{ v:null, l:"🎭 بدون أوضاع إضافية" }, { v:"password", l:"🔑 أسئلة باسورد" }, { v:"spy", l:"🕵️ الجاسوس" }]; bpOpenPicker("🎭 أوضاع إضافية في فن", opts.map(function(o){ return { label: o.l, value: o.v, sel: o.v === BP_ART_MODE }; }), function(v){ BP_ART_MODE = v; bpSyncSubCats(); }); });
     var hb = document.getElementById("blinkHelpBtn"); if (hb) hb.addEventListener("click", function(){ var hp = document.getElementById("blinkHelpPanel"); if (hp) hp.classList.toggle("hidden"); });
     var hcb = document.getElementById("blinkHelpCloseBtn"); if (hcb) hcb.addEventListener("click", function(){ var hp = document.getElementById("blinkHelpPanel"); if (hp) hp.classList.add("hidden"); });
     var hpm = document.getElementById("blinkHelpPanel"); if (hpm) hpm.addEventListener("click", function(e){ if (e.target === hpm) hpm.classList.add("hidden"); });
+  var ppb = document.getElementById("bpPickCloseBtn"); if (ppb) ppb.addEventListener("click", bpClosePicker);
+  var ppm = document.getElementById("bpPickPanel"); if (ppm) ppm.addEventListener("click", function(e){ if (e.target === ppm) bpClosePicker(); });
+  var ppl = document.getElementById("bpPickList"); if (ppl) ppl.addEventListener("click", function(e){ var b = e.target && e.target.closest ? e.target.closest("[data-bppick]") : null; if (!b) return; var i = parseInt(b.getAttribute("data-bppick"), 10); var o = _bpPickOpts && _bpPickOpts[i]; var cb = _bpPickCb; bpClosePicker(); if (o && cb) cb(o.value); });
     var rbb = document.getElementById("blinkResumeBtn"); if (rbb) rbb.addEventListener("click", bpResumeGame);
     document.querySelectorAll(".bp-pick").forEach(function(pk){
       pk.addEventListener("click", function(e){
